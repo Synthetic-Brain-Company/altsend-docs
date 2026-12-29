@@ -1,0 +1,93 @@
+/* Alt Send docs theme. Status: proposed.
+   Maps the Alt Send design system tokens (app/tokens.css, copied from the design system,
+   with one selector added for dark mode)
+   onto Fumadocs' color variables. Check the variable names against
+   https://fumadocs.dev/docs/ui/theme.md for the Fumadocs version in package.json. */
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "./tokens.css";
+
+/* One mapping for both themes. The tokens change value under .dark, so these follow.
+   Plain CSS after the imports, so it wins over the Fumadocs defaults in light and dark. */
+:root,
+.dark {
+  --color-fd-background: var(--bg);
+  --color-fd-foreground: var(--text);
+  --color-fd-muted: var(--surface-sunken);
+  --color-fd-muted-foreground: var(--text-muted);
+  --color-fd-popover: var(--surface);
+  --color-fd-popover-foreground: var(--text);
+  --color-fd-card: var(--surface);
+  --color-fd-card-foreground: var(--text);
+  --color-fd-border: var(--border-subtle);
+  --color-fd-primary: var(--brand);
+  --color-fd-primary-foreground: var(--on-brand);
+  --color-fd-secondary: var(--surface-hover);
+  --color-fd-secondary-foreground: var(--text);
+  --color-fd-accent: var(--brand-subtle);
+  --color-fd-accent-foreground: var(--brand-text);
+  --color-fd-ring: var(--focus);
+  --color-fd-overlay: var(--overlay);
+  /* Callouts use the status families. */
+  --color-fd-info: var(--brand-text);
+  --color-fd-warning: var(--warning-text);
+  --color-fd-error: var(--danger-text);
+  --color-fd-success: var(--success-text);
+}
+
+/* Fumadocs switches theme with the `dark` class on <html>. app/tokens.css lists .dark next to
+   [data-theme="dark"] so the dark values load. */
+.dark {
+  color-scheme: dark;
+}
+
+/* Code blocks stay dark in both themes, as in the design system. The code colors come from the
+   dark code theme set in lib/source.ts. */
+figure.shiki {
+  --color-fd-card: var(--code-bg);
+  --color-fd-border: var(--code-border);
+  --color-fd-muted-foreground: var(--code-muted);
+  --color-fd-accent-foreground: var(--code-text);
+  color: var(--code-text);
+}
+
+/* Agent callout: postmark violet. Use <Callout className="callout-agent">. */
+.callout-agent {
+  --callout-color: var(--agent) !important;
+  background: var(--agent-subtle);
+  border-color: var(--agent-border);
+  color: var(--text);
+}
+.callout-agent svg {
+  color: var(--agent-text);
+}
+
+/* next/font gives the font files generated family names, so point the tokens at them. */
+:root {
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* The airmail-stripe stamp next to the site name. */
+.stamp {
+  width: 1.125rem;
+  height: 0.875rem;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--airmail-red) 0 3px,
+    var(--paper) 3px 5px,
+    var(--airmail-blue) 5px 8px,
+    var(--paper) 8px 10px
+  );
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+code,
+kbd,
+pre {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}

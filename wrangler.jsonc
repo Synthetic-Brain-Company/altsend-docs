@@ -1,0 +1,14 @@
+// Alt Send docs: a static site served by Cloudflare Workers static assets.
+// Status: proposed. Check every key against the current Wrangler docs before the first deploy.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "altsend-docs",
+  "compatibility_date": "2026-12-29",
+  // Only the custom domain serves the site. Add docs.<domain> as a Custom Domain in the dashboard.
+  "workers_dev": false,
+  "assets": {
+    "directory": "./out",
+    // A wrong address gets our 404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}
