@@ -32,6 +32,9 @@ The docs live in their own repo, `altsend-docs`, not in a folder inside the app 
 ## D-010 Guard hook and ship skill (29 Dec 2026, Mridu)
 Like the app repo: a guard hook in `.claude/hooks/guard.mjs` blocks commits and pushes on `main`, merges, hand deploys and edits to `contract/`. The ship and log-session skills in `.claude/skills/` carry the branch, PR and deploy steps.
 
+## D-011 Temporary workers.dev address (29 Dec 2026, Mridu)
+The domain is not fixed, so the site gets a public `workers.dev` address for now. Anyone with the link can open it. Turn it off when `docs.<domain>` works.
+
 ## Open
 - Workers Builds or GitHub Actions for deploys.
 - Preview links behind Cloudflare Access or open.
