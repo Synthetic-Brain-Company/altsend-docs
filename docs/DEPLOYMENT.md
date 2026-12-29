@@ -34,16 +34,6 @@ See the file in the repo root. Key points:
 - `workers_dev` is `true` for now: the site also has a public `altsend-docs.<account>.workers.dev` address until the domain is fixed (D-011). Set it to `false` once `docs.<domain>` works.
 - `preview_urls` is `false`: no preview addresses.
 
-## Lock the site while pages are drafts (D-012)
-
-1. In the Cloudflare dashboard, open **Workers & Pages** and select `altsend-docs`.
-2. Open **Settings**, then **Domains & Routes** (in some accounts it is the **Domains** tab).
-3. For the `workers.dev` address, choose **Enable Cloudflare Access**. If Zero Trust is not set up on the account yet, Cloudflare asks you to set it up first.
-4. Choose **Manage Cloudflare Access** and allow only the email addresses of the people who may read the docs.
-5. Open the site in a private browser window. It must ask you to sign in.
-
-Do this before draft pages are merged into `main`. When `docs.<domain>` is added, lock that address too.
-
 ## Builds: Cloudflare Workers Builds (proposed)
 
 1. In the Cloudflare dashboard, create the Worker `altsend-docs` and connect it to the GitHub repo `altsend-docs`.
