@@ -4,8 +4,11 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "altsend-docs",
   "compatibility_date": "2026-12-29",
-  // Only the custom domain serves the site. Add docs.<domain> as a Custom Domain in the dashboard.
-  "workers_dev": false,
+  // Temporary public address on workers.dev, until docs.<domain> is added as a Custom Domain in the
+  // dashboard (docs/DECISIONS.md D-011). Turn it off again then.
+  "workers_dev": true,
+  // No preview addresses: every deploy happens from main only.
+  "preview_urls": false,
   "assets": {
     "directory": "./out",
     // A wrong address gets our 404.html with a real 404 status.

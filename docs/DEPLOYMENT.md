@@ -31,7 +31,8 @@ See the file in the repo root. Key points:
 
 - `assets.directory` is `./out`.
 - `not_found_handling` is `404-page`, so a wrong address gets our 404 page with a real 404 status.
-- `workers_dev` is `false`: the site is only on `docs.<domain>` (and preview addresses, below).
+- `workers_dev` is `true` for now: the site also has a public `altsend-docs.<account>.workers.dev` address until the domain is fixed (D-011). Set it to `false` once `docs.<domain>` works.
+- `preview_urls` is `false`: no preview addresses.
 
 ## Builds: Cloudflare Workers Builds (proposed)
 
