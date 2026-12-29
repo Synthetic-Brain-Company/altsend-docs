@@ -1,0 +1,304 @@
+/* Alt Send — generated from tokens.json */
+:root,
+[data-theme="light"] {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-sunken: #f0f3f6;
+  --surface-hover: #eceff4;
+  --surface-active: #e3e8ed;
+  --border-subtle: #e3e6eb;
+  --border: #d5d9df;
+  --border-control: #848a90;
+  --text: #262c33;
+  --text-muted: #646971;
+  --text-disabled: #a0a5ab;
+  --brand: #2564e0;
+  --brand-hover: #0e49bc;
+  --on-brand: #ffffff;
+  --brand-subtle: #eef4ff;
+  --brand-border: #b2cbf9;
+  --brand-text: #245fd4;
+  --focus: #2564e0;
+  --agent: #8c54c3;
+  --on-agent: #ffffff;
+  --agent-subtle: #f6f0fe;
+  --agent-border: #d2bced;
+  --agent-text: #7f4bb1;
+  --success-subtle: #e5f9e8;
+  --success-border: #aedbb6;
+  --success-text: #017b37;
+  --success-solid: #3ca059;
+  --warning-subtle: #fff0dd;
+  --warning-border: #e9c89b;
+  --warning-text: #906106;
+  --warning-solid: #bf8105;
+  --danger-subtle: #ffeeec;
+  --danger-border: #ffbab1;
+  --danger-text: #c52c2a;
+  --danger-solid: #f0574e;
+  --complaint-subtle: #ffedf4;
+  --complaint-border: #f9b7d6;
+  --complaint-text: #b2397c;
+  --complaint-solid: #db5fa1;
+  --engage-subtle: #e5f6ff;
+  --engage-border: #a7d5ef;
+  --engage-text: #00729b;
+  --engage-solid: #2698c8;
+  --neutral-subtle: #eff3f8;
+  --neutral-border: #c9ced4;
+  --neutral-text: #616a75;
+  --neutral-solid: #87909c;
+  --code-bg: #151a20;
+  --code-border: #292e35;
+  --code-text: #e8ebef;
+  --code-muted: #969fab;
+  --code-key: #49abd6;
+  --code-string: #63b376;
+  --code-number: #d58c3b;
+  --code-keyword: #b188df;
+  --paper: #ebf7fe;
+  --paper-ink: #131f35;
+  --airmail-red: #cc3430;
+  --airmail-blue: var(--brand);
+  --overlay: rgba(15, 20, 30, 0.45);
+  --event-queued: var(--neutral-text);
+  --event-scheduled: var(--neutral-text);
+  --event-sent: var(--neutral-text);
+  --event-delivered: var(--success-text);
+  --event-delayed: var(--warning-text);
+  --event-bounced: var(--danger-text);
+  --event-failed: var(--danger-text);
+  --event-complained: var(--complaint-text);
+  --event-opened: var(--engage-text);
+  --event-clicked: var(--engage-text);
+  --event-suppressed: var(--neutral-text);
+  --event-canceled: var(--neutral-text);
+  --chart-delivered: var(--success-solid);
+  --chart-opened: var(--engage-solid);
+  --chart-clicked: var(--brand);
+  --chart-bounced: var(--danger-solid);
+  --chart-complained: var(--complaint-solid);
+  --chart-grid: var(--border-subtle);
+  --chart-limit: var(--warning-solid);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.16), 0 2px 6px rgba(16, 24, 40, 0.08);
+}
+[data-theme="dark"],
+.dark {
+  --bg: #101316;
+  --surface: #171a1e;
+  --surface-sunken: #0c0f12;
+  --surface-hover: #202328;
+  --surface-active: #272c31;
+  --border-subtle: #23272b;
+  --border: #2f3339;
+  --border-control: #6a6f76;
+  --text: #dee2e7;
+  --text-muted: #888d92;
+  --text-disabled: #52565b;
+  --brand: #6398fd;
+  --brand-hover: #9bbeff;
+  --on-brand: #080f1c;
+  --brand-subtle: #132341;
+  --brand-border: #2a4a88;
+  --brand-text: #719def;
+  --focus: #6398fd;
+  --agent: #b88fe6;
+  --on-agent: #120c1a;
+  --agent-subtle: #2a1d37;
+  --agent-border: #5e457a;
+  --agent-text: #b691e1;
+  --success-subtle: #0f2916;
+  --success-border: #265a34;
+  --success-text: #68b279;
+  --success-solid: #47aa62;
+  --warning-subtle: #301f04;
+  --warning-border: #674509;
+  --warning-text: #c79447;
+  --warning-solid: #c38406;
+  --danger-subtle: #371916;
+  --danger-border: #802e29;
+  --danger-text: #ee7469;
+  --danger-solid: #f0574e;
+  --complaint-subtle: #341826;
+  --complaint-border: #753255;
+  --complaint-text: #dc79aa;
+  --complaint-solid: #db5fa1;
+  --engage-subtle: #032736;
+  --engage-border: #1b546e;
+  --engage-text: #5ba9d0;
+  --engage-solid: #2f9ecf;
+  --neutral-subtle: #1f2329;
+  --neutral-border: #494d54;
+  --neutral-text: #989fa8;
+  --neutral-solid: #8a939f;
+  --code-bg: #06080c;
+  --code-border: #20242a;
+  --code-text: #e5e8ec;
+  --code-muted: #969fab;
+  --code-key: #49abd6;
+  --code-string: #63b376;
+  --code-number: #d58c3b;
+  --code-keyword: #b188df;
+  --paper: #0b131c;
+  --paper-ink: #e7f0f5;
+  --airmail-red: #d9544b;
+  --airmail-blue: var(--brand);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --event-queued: var(--neutral-text);
+  --event-scheduled: var(--neutral-text);
+  --event-sent: var(--neutral-text);
+  --event-delivered: var(--success-text);
+  --event-delayed: var(--warning-text);
+  --event-bounced: var(--danger-text);
+  --event-failed: var(--danger-text);
+  --event-complained: var(--complaint-text);
+  --event-opened: var(--engage-text);
+  --event-clicked: var(--engage-text);
+  --event-suppressed: var(--neutral-text);
+  --event-canceled: var(--neutral-text);
+  --chart-delivered: var(--success-solid);
+  --chart-opened: var(--engage-solid);
+  --chart-clicked: var(--brand);
+  --chart-bounced: var(--danger-solid);
+  --chart-complained: var(--complaint-solid);
+  --chart-grid: var(--border-subtle);
+  --chart-limit: var(--warning-solid);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 40px;
+  --row-height: 44px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --sidebar-width: 232px;
+  --header-height: 52px;
+  --content-max: 1240px;
+  --marketing-max: 1160px;
+  --focus-width: 2px;
+  --z-sticky: 10;
+  --z-menu: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.hero {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.display-sm {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.lede {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+}
+.marketing-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.stat {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 450;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 450;
+}
+.id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}

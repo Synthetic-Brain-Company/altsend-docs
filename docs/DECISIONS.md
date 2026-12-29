@@ -1,0 +1,41 @@
+# Decisions
+
+**Status: Proposed.** Each entry: date, decision, why, who decided. Mridu settles open ones.
+
+## D-001 Fumadocs (29 Dec 2026, Mridu)
+Use Fumadocs, not Starlight or a site built from zero. Mridu did not like Starlight.
+
+## D-002 Hosted on Cloudflare (29 Dec 2026, Mridu)
+The docs are hosted on Cloudflare at their own address, `docs.<domain>`.
+
+## D-003 Static export (29 Dec 2026, proposed)
+Next.js `output: 'export'`, served as Workers static assets. Fumadocs does not run on the Edge runtime, and OpenNext adds a server we do not need at launch. Server-only features (playground proxy, Ask AI, docs MCP server) wait.
+
+## D-004 Contract bundle from the app (29 Dec 2026, proposed)
+API facts come from files the app makes from its own code. The docs never hand-type them. See `docs/SYNC.md`.
+
+## D-005 Sync after the app deploy (29 Dec 2026, proposed)
+The contract pull request opens only after the app deploys to production successfully, so docs never run ahead of the app.
+
+## D-006 No API playground at launch (29 Dec 2026, proposed)
+The API has no CORS and is meant for servers and agents. A playground would also put a real key in the browser. Examples only.
+
+## D-007 No versioned docs at launch (29 Dec 2026, proposed)
+The API is versioned by path (`/v1`). If `/v2` comes, it gets its own API reference folder from a second OpenAPI file, not a copy of the whole site.
+
+## D-008 Branch rule (29 Dec 2026, Mridu's rule from AltPress)
+Every feature on its own branch, pull request into `main`, Mridu merges, deploy from `main`.
+
+## D-009 Own repo, named altsend-docs (29 Dec 2026, Mridu)
+The docs live in their own repo, `altsend-docs`, not in a folder inside the app repo. Sync with the app goes through the contract bundle (D-004, D-005).
+
+## D-010 Guard hook and ship skill (29 Dec 2026, Mridu)
+Like the app repo: a guard hook in `.claude/hooks/guard.mjs` blocks commits and pushes on `main`, merges, hand deploys and edits to `contract/`. The ship and log-session skills in `.claude/skills/` carry the branch, PR and deploy steps.
+
+## Open
+- Workers Builds or GitHub Actions for deploys.
+- Preview links behind Cloudflare Access or open.
+- Repo private now, public at launch.
+- Add the contract bundle to the app repo.
+- Preview builds for pull requests: the plan wants them, but Mridu's rule is that every deploy happens from `main` only. Off until Mridu decides.
+- Page addresses follow the folders (`/get-started/quickstart`). The plan's example is `/quickstart`.

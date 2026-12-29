@@ -1,0 +1,21 @@
+{
+  "title": "Alt Send Docs",
+  "pages": [
+    "index",
+    "---Get started---",
+    "...get-started",
+    "---Learn---",
+    "...concepts",
+    "...agents-and-mcp",
+    "...deliverability",
+    "---Do---",
+    "...guides",
+    "...switch",
+    "---Reference---",
+    "api-reference",
+    "...reference",
+    "---More---",
+    "...account",
+    "changelog"
+  ]
+}
