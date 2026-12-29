@@ -4,11 +4,24 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 02: Add the first batch of docs (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-29
+**Scope:** Add batch 1 of the docs (8 pages, 13 code examples). Use the name AltSend everywhere.
+**Done:** Batch 1 added. All 8 pages are marked `status: draft`. The sidebar now lists only the written sections (Get started, Learn, Reference). "Alt Send" changed to "AltSend" in pages, site files, notes, `wrangler.jsonc`, `.claude/settings.json` and the guard hook (text only). Steps to lock the site added to `docs/DEPLOYMENT.md`.
+**Contract:** none yet. The app does not make the contract bundle yet.
+**Decisions:** D-012 (drafts on a locked site), D-013 (drafts only warn in two checks), D-014 (the name is AltSend), all in `docs/DECISIONS.md`. The batch notes asked to hide drafts from the build; D-012 replaces that.
+**Checked:** `pnpm check` passed: check:api-refs 20 draft warnings, check:snippets 13 draft warnings, 3 lint warnings that were there before. With one page changed to live, both checks failed as expected. Scopes, error codes and routes named in the pages were searched for in the app code and found. The other statements in the pages were not checked again.
+**Not done:** Lock the site with Cloudflare Access (Mridu) **before** merging. Set the build variable `NEXT_PUBLIC_SITE_URL` (sitemap is empty without it). First key and API address are still gaps in the pages. Contract bundle in the app repo.
+**Status:** Complete
+
+---
+
 ## Session 01: Scaffold the docs site (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-29
 **Scope:** Read the starter files, prepare the docs, open the pull request.
-**Done:** Starter files added. Fumadocs static template set up with docs at the root, Alt Send theme and fonts, page skeleton (34 pages), search, `llms.txt`, sitemap, robots, JSON-LD, four check scripts, Biome settings from the app repo.
+**Done:** Starter files added. Fumadocs static template set up with docs at the root, AltSend theme and fonts, page skeleton (34 pages), search, `llms.txt`, sitemap, robots, JSON-LD, four check scripts, Biome settings from the app repo.
 **Contract:** none yet. The app does not make the contract bundle yet.
 **Decisions:** The branch name was set by the coding session, not by the `docs/` or `fix/` rule. Preview builds stay off until Mridu decides.
 **Checked:** `pnpm check` (see the pull request for results). Site served with `wrangler dev`: security headers present, search works, axe found no WCAG 2.2 AA problems in light or dark on the pages tried.
@@ -20,7 +33,7 @@ One entry per working session, newest at the top. At the start of a session, rea
 ## Session 0: Starter files (no branch yet)
 
 **Date:** 2026-12-29
-**Scope:** Starter docs for the altsend-docs repo, from the plan "Alt Send docs site: setup plan".
+**Scope:** Starter docs for the altsend-docs repo, from the plan "AltSend docs site: setup plan".
 **Done:** README, CLAUDE.md, AGENTS.md, CONTRIBUTING, docs/ guides, Cloudflare and CI config, theme, page skeleton, guard hook, ship and log-session skills.
 **Contract:** none yet. The app does not make the contract bundle yet.
 **Checked:** JSON, JSONC and YAML files parse. The guard hook was tried on sample commands. Nothing was built.

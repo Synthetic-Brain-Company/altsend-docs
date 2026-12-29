@@ -1,13 +1,1 @@
-{
-  "title": "Concepts",
-  "pages": [
-    "streams",
-    "contacts-and-active-contacts",
-    "suppressions",
-    "auto-pause",
-    "approvals",
-    "idempotency",
-    "pagination",
-    "events"
-  ]
-}
+{ "title": "Concepts", "pages": ["how-it-works", "events", "pagination"] }

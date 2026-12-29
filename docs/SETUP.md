@@ -32,12 +32,12 @@ The docs live on their own address, `docs.<domain>`, so pages sit at `/quickstar
 
 **Check:** `/` shows the welcome page; `/get-started/quickstart` works (the address follows the folder); `/llms.txt` lists pages without `/docs`.
 
-## Step 3. Apply the Alt Send look
+## Step 3. Apply the AltSend look
 
 - `app/global.css` in this starter maps the design system tokens to Fumadocs' color variables. Copy `tokens.css` from the design system into `app/tokens.css`.
 - Fonts with `next/font/google` (self-hosted at build, no request to Google at runtime): Instrument Sans for text, JetBrains Mono for code. Instrument Serif only for the welcome page title, if at all.
 - Code blocks stay dark in both themes (`code-bg`), as in the design system.
-- Name in the top bar: "Alt Send Docs" set in Instrument Sans 600 with the small airmail-stripe stamp. No invented logo.
+- Name in the top bar: "AltSend Docs" set in Instrument Sans 600 with the small airmail-stripe stamp. No invented logo.
 - Agent content (MCP, agent keys, approvals) uses violet (`agent`) callouts. Approve buttons in screenshots stay brand blue.
 
 **Check:** light and dark both pass WCAG 2.2 AA (run axe on the built site).

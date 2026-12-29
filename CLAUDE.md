@@ -1,6 +1,6 @@
-# Alt Send docs: rules for coding agents
+# AltSend docs: rules for coding agents
 
-Alt Send is an email platform (transactional and marketing mail) hosted by us only, sending through our Amazon SES account. This repo, `altsend-docs`, is its docs site. It is a separate repo from the app (`altsend`), decided by Mridu on 29 Dec 2026. Read `README.md` first.
+AltSend is an email platform (transactional and marketing mail) hosted by us only, sending through our Amazon SES account. This repo, `altsend-docs`, is its docs site. It is a separate repo from the app (`altsend`), decided by Mridu on 29 Dec 2026. Read `README.md` first.
 
 **Status: Proposed.** Lines marked (proposed) are not confirmed by Mridu.
 
@@ -49,7 +49,7 @@ If the guard blocks something you think is right, stop and ask Mridu. Never work
 ## Stack (proposed)
 
 - Next.js 16 with `output: 'export'` (static site, no server). Fumadocs UI, Core and MDX 17-era versions, pinned exactly in `package.json`.
-- Tailwind CSS 4. Theme in `app/global.css`, mapped from the Alt Send design system.
+- Tailwind CSS 4. Theme in `app/global.css`, mapped from the AltSend design system.
 - Search: Fumadocs built-in static search (Orama index built at build time, runs in the browser).
 - API reference: `fumadocs-openapi` reading `contract/openapi.json`. Playground (the "Send" button that calls the API from the browser) is **off** (proposed).
 - AI files: `/llms.txt`, `/llms-full.txt`, and a Markdown copy of every page under `/llms.mdx/...`.

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Alt Send docs guard (altsend-docs). Runs before every shell command and file edit Claude makes.
+// AltSend docs guard (altsend-docs). Runs before every shell command and file edit Claude makes.
 // It enforces the rules in CLAUDE.md so they hold even when the context is full.
 //   deny -> exit 2 with a reason on stderr (the action is blocked)
 //   ask  -> JSON on stdout (the person is asked to approve)
 // Written in Node (no jq) so it works on Windows, macOS and Linux.
-// Adapted from the guard in the Alt Send app repo. Status: proposed.
+// Adapted from the guard in the AltSend app repo. Status: proposed.
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
@@ -20,7 +20,7 @@ const ti = input.tool_input ?? {};
 const cwd = input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
 
 const deny = (why) => {
-  process.stderr.write(`Blocked by Alt Send docs rules: ${why}\n`);
+  process.stderr.write(`Blocked by AltSend docs rules: ${why}\n`);
   process.exit(2);
 };
 const ask = (why) => {

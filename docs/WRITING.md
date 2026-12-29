@@ -4,7 +4,7 @@
 
 ## Voice
 
-- Talk to the reader as "you". Talk about the product as "Alt Send", never "we" inside a how-to.
+- Talk to the reader as "you". Talk about the product as "AltSend", never "we" inside a how-to.
 - Plain words and short sentences. One idea per sentence. A new developer should follow the page without help.
 - US spelling (design system rule DS4).
 - Say what to do first, then why. Put the command or code right after the sentence that asks for it.
@@ -13,7 +13,7 @@
 
 ## Names
 
-- "Alt Send" with a space in text; `altsend` in code and addresses.
+- "AltSend" is one word, with a capital A and a capital S. Use `altsend` in code and addresses.
 - Use the app's terms from its glossary (`contract/glossary.json`): Account, Active contact, Agent, Agent key, Approval request, Broadcast, Hold, Stream, Suppression, Transactional. One term per thing.
 - Stream names are lower case in code (`transactional`, `marketing`) and capitalized in headings.
 

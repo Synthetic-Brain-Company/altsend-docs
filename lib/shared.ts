@@ -1,7 +1,7 @@
 // Status: proposed. Replaces the template's lib/shared.ts.
 import { createGetUrl } from "fumadocs-core/source";
 
-export const appName = "Alt Send Docs";
+export const appName = "AltSend Docs";
 // The docs have their own address (docs.<domain>), so pages sit at the root.
 export const docsRoute = "/";
 export const docsImageRoute = "/og";

@@ -1,5 +1,5 @@
-/* Alt Send docs theme. Status: proposed.
-   Maps the Alt Send design system tokens (app/tokens.css, copied from the design system,
+/* AltSend docs theme. Status: proposed.
+   Maps the AltSend design system tokens (app/tokens.css, copied from the design system,
    with one selector added for dark mode)
    onto Fumadocs' color variables. Check the variable names against
    https://fumadocs.dev/docs/ui/theme.md for the Fumadocs version in package.json. */
