@@ -4,7 +4,7 @@ curl -X POST "$ALTSEND_API_URL/v1/keys" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Support agent",
-    "scopes": ["emails:read", "contacts:write"],
+    "scopes": ["emails:read", "contacts:read"],
     "approvalMode": "pending_approval",
     "dailyWriteLimit": 200
   }'

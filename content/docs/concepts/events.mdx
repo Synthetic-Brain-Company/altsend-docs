@@ -27,7 +27,7 @@ Every email has a **status** that says where it stands now, and a list of **even
 | `complained` | The person marked it as spam |
 | `failed` | It could not be sent. `failureCode` says why. |
 
-A status only moves forward. A late "delivered" report never undoes a bounce. There is one exception: if an email is accepted for sending and then refused, a `queued` or `sent` email moves to `failed`.
+A status only moves forward. A late "delivered" report never undoes a bounce. If an email is accepted for sending and then refused, a `queued` or `sent` email moves to `failed`.
 
 ## Events
 
@@ -66,6 +66,8 @@ When the status is `failed`, `failureCode` gives a short reason. Some of the cod
 | `recipient_suppressed` | The address was blocked before the email went out |
 | `sender_domain_not_verified` | The sending domain stopped being verified, or was removed |
 | `stream_paused` | The stream was paused before the email went out |
+| `recipient_not_subscribed` | A broadcast email to a person who is not subscribed |
+| `broadcast_cancelled` | The broadcast was stopped before the email went out |
 | `outcome_unknown` | A send was started and never finished, so AltSend cannot tell if it went out |
 
 This list is not complete yet.

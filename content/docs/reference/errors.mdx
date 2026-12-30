@@ -55,7 +55,7 @@ If you ask for something that belongs to another account, you get `404`, exactly
 ## Retrying
 
 - **`503 queue_unavailable`** after `POST /v1/emails`: the email was saved but not queued. Send the same request again with the **same** `Idempotency-Key`.
-- **`503 domain_service_unavailable`**: The domain service could not be reached. Nothing changed. Try again later.
+- **`503 domain_service_unavailable`**: the domain service could not be reached. Nothing changed. Try again later.
 - **`500 internal_error`** or **`server_misconfigured`**: retry a few times, waiting longer each time. If it keeps happening, report it with the time and the route you called.
 - **`429 key_limit_reached`**: the key made its most changes for this UTC day. Reads and sending email still work.
 
@@ -72,7 +72,7 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 | 403 | `missing_scope` | The key does not have the scope this route needs |
 | 403 | `key_paused` | The key was paused. Only a person can resume it. |
 | 429 | `key_limit_reached` | The key used its daily limit of changes |
-| 409 | `approval_required` | The action needs a person to approve it, and this key may not ask |
+| 409 | `approval_required` | The action needs an approval that is not there, or this key may not ask for one |
 
 ### Requests and lists
 

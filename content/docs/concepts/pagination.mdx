@@ -10,7 +10,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
   This page describes the API as it is built today. It is not live yet.
 </Callout>
 
-Routes that return many items, such as `GET /v1/emails`, return them one page at a time, newest first. You move through the pages with a cursor. The lists covered so far in these docs all work this way: emails, events, domains, senders and keys.
+Routes that return many items, such as `GET /v1/emails`, return them one page at a time, newest first. You move through the pages with a cursor. Every list in these docs works this way, except `GET /v1/streams`, which always returns both streams at once.
 
 ## The shape of a page
 
@@ -36,7 +36,7 @@ Keep the same filters on every page. Stop when `nextCursor` is `null`.
 
 <include lang="js">../../../snippets/list-all-emails.js</include>
 
-- Treat a cursor as a closed box. Do not build, change or store it for long.
+- Treat a cursor as a closed box. Do not build or change it, and do not store it for long.
 - A cursor that AltSend did not give you gets `400 invalid_cursor`.
 - An item made while you page through a list does not show in pages you have passed. Start from the first page again to see it.
 

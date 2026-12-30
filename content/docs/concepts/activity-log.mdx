@@ -58,7 +58,7 @@ Read one entry with `GET /v1/activity/{id}`.
 | `targetId` | Entries about one thing, such as one email |
 | `since`, `until` | Entries in a time window, in UTC |
 
-You can use them together. Pages work as described in [Pagination](/concepts/pagination).
+You can use them together. Pages work as described in [Lists, pages and filters](/concepts/pagination).
 
 ## Common questions
 
@@ -84,6 +84,6 @@ You can use them together. Pages work as described in [Pagination](/concepts/pag
 ## What is not in the log
 
 - Reads. Looking at emails, stats, the log itself and the like is not written down.
-- Addresses, message words and secrets, ever.
+- Addresses, message text and secrets, ever.
 
 Who did what, on which ID, and when is enough to trace any change. To see an address, read the email or the contact with its ID.

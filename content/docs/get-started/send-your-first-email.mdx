@@ -20,7 +20,7 @@ This guide sends one transactional email, such as a receipt or a password reset,
 3. **The API's address.** The examples read it from `ALTSEND_API_URL` and the key from `ALTSEND_API_KEY`.
 
 <Callout type="error" title="Not available yet">
-  There is no sign-up yet, so there is no way to get your first key, and the API has no public address yet. This guide will fill in both once they exist.
+  There is no sign-up yet, so there is no way to get your first key, and the API has no public address yet. Both will be added here once they exist.
 </Callout>
 
 {/* GAP: first key and API address. Fill in when sign-up exists and the API has a host. */}
@@ -121,7 +121,7 @@ Read the email by its ID. This needs `emails:read`:
 | 403 | `sender_domain_not_allowed` | The `from` address is on a free mailbox domain such as `gmail.com` | Send from your own domain |
 | 404 | `sender_domain_not_found` | The `from` domain is not in your account | [Add and verify it](/get-started/verify-a-domain) |
 | 403 | `sender_domain_not_verified` | The domain is not verified yet | Finish the DNS check |
-| 422 | `recipient_suppressed` | The address is blocked after a bounce or a complaint | Do not send to it |
+| 422 | `recipient_suppressed` | The address is blocked after a bounce, a complaint or a block you added | Do not send to it |
 | 409 | `stream_paused` | Your transactional stream is paused | See why with `GET /v1/streams/pauses` |
 | 503 | `queue_unavailable` | Saved but not queued | Retry with the same Idempotency-Key |
 

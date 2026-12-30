@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 05: Proofread the draft pages (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-30
+**Scope:** Proofread the draft pages. Before that in the same session, the API facts file was asked for.
+**Done:** Fixed places where pages disagreed with each other, out-of-date lines and unclear sentences in 18 pages and one code example. The support agent example now gives `contacts:read`, not `contacts:write`, to match the table on the same page. The API facts file was made in the app repo and is in app pull request 123, not merged. Mridu then asked to keep the work to this repo.
+**Contract:** none yet in this repo.
+**Decisions:** none.
+**Checked:** `pnpm check` passed, check:links 776 links in 25 pages. The pages were checked against each other only, not against the app.
+**Not done:** `concepts/events` lists `stream_paused` as a failure reason, and `concepts/auto-pause` says queued emails are held, not lost. Someone needs to confirm which emails fail for this reason. The API reference is still empty. `NEXT_PUBLIC_SITE_URL` is not set, so the sitemap is empty.
+**Status:** Complete
+
+---
+
 ## Session 04: Hide suppliers, add the glossary (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-30

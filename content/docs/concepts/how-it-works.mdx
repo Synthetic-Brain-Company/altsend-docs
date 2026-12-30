@@ -10,7 +10,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
   This page describes AltSend as it works today. It is not live yet.
 </Callout>
 
-When you send an email, AltSend answers in a fraction of a second. The real sending happens a moment later, out of sight. This page explains the steps in between, so the statuses and errors you see make sense.
+When you send an email, AltSend answers first and sends the email a moment later. This page explains the steps in between, so the statuses and errors you see make sense.
 
 ## The path of one email
 
@@ -52,13 +52,19 @@ Every object has an ID that starts with a short prefix, so you can tell what it 
 | `ctc_` | A contact |
 | `bct_` | A broadcast |
 | `apr_` | An approval request |
+| `lst_` | A list |
+| `cns_` | A consent record |
+| `sup_` | A blocked address (a suppression) |
+| `pau_` | A stream pause |
+| `act_` | An entry in the activity log |
+| `usr_` | A person |
 
 The rest of the ID is letters and digits. Treat an ID as a closed box: store it and send it back, but do not build or parse one.
 
 ## What AltSend keeps
 
 - The email itself (subject, addresses, status, events) is kept, so you can read it back.
-- The body of the email (the text and HTML) is never given back by the API.
+- The text and HTML of a sent email are never given back by the API. A broadcast is different: you can read back what you wrote in it.
 - Reading data does not go into your account's activity log. Changes do, with who made them.
 
 ## Words used in these docs
