@@ -1,0 +1,41 @@
+---
+title: Keep bounces and complaints low
+description: Clean lists, a clear yes from each reader, and the numbers that make AltSend pause a stream.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Keep these two numbers low, and more of your email reaches the inbox.
+
+## What to do
+
+- Only email people who asked for it. Never import a bought list.
+- Stop emailing people who signed up long ago and no longer seem to want your email, before they mark it as spam.
+- Ask people to confirm their address when they sign up, so typos never reach your list.
+- Watch your rates with [Stats](/measure/stats).
+
+## The numbers that pause a stream
+
+| Reason | What is measured | Pauses at | Needs at least |
+|---|---|---|---|
+| `complaint_rate` | Spam complaints, as a share of the emails sent in the last 30 days | 0.08% (8 in 10,000) | 1,000 emails in the 30 days |
+| `bounce_rate` | Hard bounces in the latest 500 transactional emails | 4% | 200 emails |
+| Sending block | Sending is blocked on AltSend's side | At once | Nothing |
+
+- Each stream is judged on its own numbers, and only that stream pauses. A paused marketing stream never stops transactional email.
+- Complaints are judged for both streams. Bounces are judged for transactional email today.
+- The "needs at least" column keeps one bounce out of three emails from pausing a new account.
+
+<Callout title="Not built yet">
+  Bounces in marketing email will be judged per broadcast. That check is not built yet.
+</Callout>
+
+## Next
+
+- [See and lift a stream pause](/measure/stream-pauses)
+- [Bounce and complaint](/key-terms/bounces-and-complaints)

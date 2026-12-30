@@ -1,0 +1,43 @@
+---
+title: Go-live checklist
+description: "Ten checks before real people get your email: domain, DMARC, keys, retries, consent and watching."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Go through these ten checks before real people get your email.
+
+## Your domain
+
+1. The domain's status is `verified`. See [Add and verify your domain](/setup/domain).
+2. The domain has a DMARC record. See [Set up DMARC](/deliverability/dmarc).
+3. You made a [sender identity](/send/senders), so people see a name and not only an address. A broadcast needs one.
+
+## Your keys
+
+4. Each app and each agent has its own key, with only the scopes it needs. See [Create an API key](/setup/api-key).
+5. Keys are on your server only. None is in a web page, a mobile app or a public repo.
+
+## Your code
+
+6. Each send carries an `Idempotency-Key`, and you retry `503 queue_unavailable` with the same one. See [Retry without sending twice](/send/retry).
+7. Your code reads the error `code` and does the right thing. See [Errors](/reference/errors).
+
+## Your readers
+
+8. You record consent only for people who agreed to marketing email. See [Consent](/key-terms/consent). AltSend adds the unsubscribe link itself.
+9. You sent one email to your own inbox and it arrived, not in spam.
+
+## Watching
+
+10. You have a plan to look at [your stats](/measure/stats) and [stream pauses](/measure/stream-pauses) often. AltSend cannot send you an alert yet.
+
+## Next
+
+- [Warm up a new domain](/deliverability/warm-up)
+- [Troubleshooting](/help/troubleshooting)

@@ -1,0 +1,62 @@
+---
+title: Send an email
+description: Every field of POST /v1/emails, the answer you get back, and what to do when it fails.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+`POST /v1/emails` sends one transactional email to one address. It needs the `emails:send` scope. New here? Start with the [quickstart](/setup/quickstart).
+
+<include lang="bash">../../../snippets/send-email.curl.sh</include>
+
+## The fields
+
+| Field | Required | Meaning |
+|---|---|---|
+| `from` | One of `from` or `senderId` | The sender address, on a verified domain. A plain address, such as `hello@mail.example.com`. |
+| `senderId` | One of `from` or `senderId` | A sender identity ID (`snd_...`). It gives the address and the name people see. |
+| `to` | Yes | One recipient address |
+| `subject` | Yes | The subject line. It cannot be empty. |
+| `text` | One of `text` or `html` | The plain text body |
+| `html` | One of `text` or `html` | The HTML body. You can send both. |
+
+- Give `from` or `senderId`, never both.
+- A field that is not in this table is refused with `400 invalid_request`. A typo is never ignored in silence.
+- One email goes to one address. To reach many people, use a broadcast.
+
+There is no field yet for copies, a reply-to address, attachments or your own headers.
+
+## The answer
+
+```json
+{ "id": "msg_...", "status": "queued", "duplicate": false }
+```
+
+`202 Accepted` means the email is saved and queued. It is not sent yet. Keep the `id` to check it later.
+
+## When it does not work
+
+| Status | Code | What it means | What to do |
+|---|---|---|---|
+| 400 | `invalid_email` | The `from` or `to` address is not valid | Fix the address named in `field` |
+| 400 | `invalid_sender` | You sent both `from` and `senderId`, or neither | Send one of them |
+| 403 | `sender_domain_not_allowed` | The `from` address is on a free mailbox domain such as `gmail.com` | Send from your own domain |
+| 404 | `sender_domain_not_found` | The `from` domain is not in your account | [Add and verify it](/setup/domain) |
+| 403 | `sender_domain_not_verified` | The domain is not verified yet | Finish the DNS check |
+| 422 | `recipient_suppressed` | The address is blocked after a bounce, a complaint or a block you added | Do not send to it |
+| 409 | `stream_paused` | Your transactional stream is paused | See why with `GET /v1/streams/pauses` |
+| 503 | `queue_unavailable` | Saved but not queued | Retry with the same Idempotency-Key |
+
+An unsubscribe from marketing email does not block transactional email. Only a bounce, a complaint or a block you added does.
+
+Plan limits, contact limits and the marketing rules never stop this route. See [Errors](/reference/errors) for every code.
+
+## Next
+
+- [Retry without sending twice](/send/retry)
+- [Check whether an email arrived](/send/check-delivery)

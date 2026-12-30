@@ -1,0 +1,28 @@
+---
+title: Active contact
+description: A person you emailed this month. AltSend's price is based on active contacts, not on the number of emails.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+An **active contact** is an address you emailed in a calendar month, counted in UTC. AltSend's price is based on how many active contacts you have, not on how many emails you send.
+
+## How they are counted
+
+- An email counts in the month when it is sent. A queued email, and one that failed before it was sent, do not count.
+- Someone who got both kinds of email counts once in the total, and once in each stream.
+- Contacts that you store and do not email are free.
+
+<Callout title="A limit never stops your email">
+  Going over the limit never holds, delays or blocks an email, and transactional email is never affected. It is a number to show you.
+</Callout>
+
+## Next
+
+- [See your usage](/measure/usage)
+- [Plans and billing](/account/plans-and-billing)

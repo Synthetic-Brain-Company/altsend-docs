@@ -1,0 +1,12 @@
+{
+  "title": "Reach the inbox",
+  "pages": [
+    "dns-records",
+    "dmarc",
+    "warm-up",
+    "bounces-and-complaints",
+    "gmail-and-yahoo",
+    "spam",
+    "dns-host-guides"
+  ]
+}

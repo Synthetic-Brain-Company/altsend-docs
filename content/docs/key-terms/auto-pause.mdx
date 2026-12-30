@@ -1,0 +1,44 @@
+---
+title: Auto-pause
+description: AltSend pauses a stream by itself when too many emails bounce or are marked as spam, to protect your domain.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet. The limits below are the defaults set today.
+</Callout>
+
+If too many of your emails bounce or are marked as spam, mailbox providers start sending all your email to spam, and your sending can be blocked. Auto-pause stops this early. When a stream's numbers go bad, AltSend pauses that stream until a person looks into it.
+
+Auto-pause is on for every account. You cannot turn it off.
+
+## When a stream pauses
+
+| Reason | What is measured | Pauses at | Needs at least |
+|---|---|---|---|
+| `complaint_rate` | Spam complaints, as a share of the emails sent in the last 30 days | 0.08% (8 in 10,000) | 1,000 emails in the 30 days |
+| `bounce_rate` | Hard bounces in the latest 500 transactional emails | 4% | 200 emails |
+| Sending block | Sending is blocked on AltSend's side | At once | Nothing |
+
+- Each stream is judged on its own numbers, and only that stream pauses. A paused marketing stream never stops transactional email.
+- Complaints are judged for both streams. Bounces are judged for transactional email today.
+- The "needs at least" column keeps one bounce out of three emails from pausing a new account.
+
+<Callout title="Not built yet">
+  Bounces in marketing email will be judged per broadcast. That check is not built yet.
+</Callout>
+
+## What happens during a pause
+
+- **Transactional paused:** `POST /v1/emails` answers `409 stream_paused` and saves nothing. Emails that were already queued are held, not lost.
+- **Marketing paused:** a broadcast cannot start, and gets `409 stream_paused`. Emails of a broadcast that was sending are held, and the broadcast stays `sending`.
+- **A sending block:** the email that met the block is not failed. It is held with the others.
+
+Held emails go out once a person lifts the pause.
+
+## Next
+
+- [See and lift a stream pause](/measure/stream-pauses)
+- [Keep bounces and complaints low](/deliverability/bounces-and-complaints)

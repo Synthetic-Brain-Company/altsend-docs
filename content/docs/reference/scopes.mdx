@@ -1,0 +1,42 @@
+---
+title: Scopes
+description: Every scope a key can have, and what each one allows.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A key can only do what its scopes allow. A request that needs a scope the key does not have gets `403 missing_scope`, and nothing happens.
+
+## Every scope
+
+| Scope | What it allows |
+|---|---|
+| `emails:send` | Send transactional email |
+| `emails:read` | Read emails, their events, streams and stats |
+| `domains:read` | Read sending domains, their DNS records and sender identities |
+| `domains:write` | Add, check and remove sending domains and sender identities |
+| `contacts:read` | Read contacts, their consent records and blocked addresses |
+| `contacts:write` | Add and import contacts, unsubscribe a contact, block an address |
+| `contacts:subscribe` | Record that people agreed to marketing email |
+| `contacts:delete` | Ask to delete a contact (a person approves first) |
+| `lists:read` | Read lists |
+| `lists:write` | Make and change lists |
+| `broadcasts:read` | Read broadcasts |
+| `broadcasts:write` | Draft broadcasts and ask for approval to send |
+| `broadcasts:send` | Send a broadcast that a person approved |
+| `approvals:read` | Read approval requests, and take back the key's own |
+| `activity:read` | Read the activity log |
+| `usage:read` | Read usage counts |
+| `keys:read` | Read API keys (never their secrets) |
+| `keys:write` | Make, swap, pause and revoke API keys |
+
+A key that only sends email needs `emails:send`. Add `emails:read` if the same code also checks whether its emails arrived.
+
+## Next
+
+- [Create an API key](/setup/api-key)

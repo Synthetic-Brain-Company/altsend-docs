@@ -15,7 +15,7 @@
 
 - "AltSend" is one word, with a capital A and a capital S. Use `altsend` in code and addresses.
 - Never name a supplier or a tool that runs under AltSend (for example the email sending, hosting or database company) on any page, code example or sample answer. Do not describe internal parts or settings.
-- The page `content/docs/reference/glossary.mdx` follows the app's `docs/GLOSSARY.md`. Add a term there when the app adds one.
+- The page `content/docs/key-terms/glossary.mdx` follows the app's `docs/GLOSSARY.md`. Add a term there when the app adds one.
 - Use the app's terms from its glossary (`contract/glossary.json`): Account, Active contact, Agent, Agent key, Approval request, Broadcast, Hold, Stream, Suppression, Transactional. One term per thing.
 - Stream names are lower case in code (`transactional`, `marketing`) and capitalized in headings.
 

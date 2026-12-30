@@ -1,0 +1,31 @@
+---
+title: Domain and sender
+description: A sending domain is the domain you own and verified. A sender is the address and name people see.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A **sending domain** is a domain you own and send from, such as `mail.example.com`. A **sender identity** is the from address on that domain, plus the name people see in their inbox.
+
+## How they differ
+
+| | Sending domain | Sender identity |
+|---|---|---|
+| Example | `mail.example.com` | "Example Team" at `hello@mail.example.com` |
+| Why you need it | To prove the domain is yours | To show readers who wrote |
+| ID starts with | `dom_` | `snd_` |
+
+- The domain must be `verified` before it can send.
+- One domain can have many senders.
+- A broadcast needs a sender identity. A single email can use a plain address instead.
+- You cannot send from a free mailbox domain such as `gmail.com`.
+
+## Next
+
+- [Add and verify your domain](/setup/domain)
+- [Send from different addresses](/send/senders)

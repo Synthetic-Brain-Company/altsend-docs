@@ -23,7 +23,7 @@ pnpm check        # every check CI runs
 
 | Path | What it holds |
 |---|---|
-| `content/docs/` | The pages, in MDX. One folder per sidebar section. `meta.json` sets the order. |
+| `content/docs/` | The pages, in MDX. One folder per sidebar section (see `docs/STRUCTURE.md`). `meta.json` sets the order. |
 | `contract/` | The API contract copied from the app repo. Read-only. A bot updates it. |
 | `content/docs/api-reference/` | Made from `contract/openapi.json` at build time. Do not edit. |
 | `snippets/` | Code examples. Pages import them, and CI checks them against the contract. |

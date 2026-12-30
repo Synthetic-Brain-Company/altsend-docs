@@ -1,0 +1,73 @@
+---
+title: Lists, pages and filters
+description: How list routes return results one page at a time, how to filter them by time, and what the rules on query fields are.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Routes that return many items, such as `GET /v1/emails`, return them one page at a time, newest first. You move through the pages with a cursor. Every list in these docs works this way, except `GET /v1/streams`, which always returns both streams at once.
+
+## The shape of a page
+
+```json
+{
+  "data": [ { "id": "msg_..." } ],
+  "nextCursor": "MjAyNi0xMi0yMlQwOTowMDowMC4xMjM0NTZafG1zZ18uLi4"
+}
+```
+
+- `data` holds the items of this page.
+- `nextCursor` is the place where this page ended. It is `null` on the last page.
+
+## Get the next page
+
+Send `nextCursor` back as `cursor`, exactly as you got it:
+
+```http
+GET /v1/emails?cursor=MjAyNi0xMi0yMlQwOTowMDowMC4xMjM0NTZafG1zZ18uLi4
+```
+
+Keep the same filters on every page. Stop when `nextCursor` is `null`.
+
+<include lang="js">../../../snippets/list-all-emails.js</include>
+
+- Treat a cursor as a closed box. Do not build or change it, and do not store it for long.
+- A cursor that AltSend did not give you gets `400 invalid_cursor`.
+- An item made while you page through a list does not show in pages you have passed. Start from the first page again to see it.
+
+## Page size
+
+`limit` sets how many items a page holds: a whole number from 1 to 100. The default is 20. A number outside that range gets `400 invalid_limit`.
+
+## Time filters
+
+Most lists take `since` and `until`:
+
+- `since` keeps items at or after that time. `until` keeps items before it. So `since` is in the window and `until` is not.
+- A time is in UTC, to the second, with up to three digits after the second: `2026-12-22T09:00:00Z` or `2026-12-22T09:00:00.123Z`. No other zone or shape is accepted.
+- A day that does not exist, such as 30 February, is refused.
+- If `since` is after `until`, the page is empty.
+- The time filters work with every other filter and with `cursor`.
+
+Each list says which time it filters on. For emails, it is when the email was made. For events, it is when the event happened.
+
+## Rules for query fields
+
+- A field the route does not know is refused with `400 invalid_request`. A typo is never ignored.
+- A field that comes twice is refused too.
+- Filters take IDs, not addresses or names. To filter emails by contact, use `contactId=ctc_...`, never an email address. Addresses in a URL end up in the logs of every server on the way.
+
+## Other accounts' IDs
+
+A filter with an ID from another account, or an ID that does not exist, gives an **empty page**, not an error. The two cases look the same on purpose, so no one can find out whether an ID exists in another account.
+
+Reading one item by ID works the other way: it answers `404` for both cases.
+
+## Next
+
+- [API introduction](/reference/introduction)

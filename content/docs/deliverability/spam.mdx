@@ -1,0 +1,36 @@
+---
+title: My emails go to spam
+description: A checklist to find why your email lands in spam.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  AltSend is not live yet. This page is general advice.
+</Callout>
+
+Go through these checks in order.
+
+## Your domain
+
+1. Is the domain still `verified`? See [Add and verify your domain](/setup/domain).
+2. Does it have a [DMARC record](/deliverability/dmarc)?
+3. Is the domain new? Then [warm it up](/deliverability/warm-up).
+
+## Your readers
+
+4. Did each person ask for this email? Bought and very old lists cause spam reports.
+5. Look at your [complaints and bounces](/measure/stats). Are they rising?
+
+## Your email
+
+6. Does the From name say clearly who you are?
+7. Does the subject match what is inside?
+8. Send a `text` version as well as `html`.
+9. For bulk email, check the [Gmail and Yahoo rules](/deliverability/gmail-and-yahoo).
+
+## Next
+
+- [Keep bounces and complaints low](/deliverability/bounces-and-complaints)
+- [Troubleshooting](/help/troubleshooting)

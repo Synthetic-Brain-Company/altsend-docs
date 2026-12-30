@@ -1,0 +1,122 @@
+---
+title: Write and send a broadcast
+description: Write a marketing email, check it, get a person's approval and send it to your subscribers.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A broadcast is one marketing email sent to many people, such as a newsletter. It goes only to contacts who agreed to marketing email and are not blocked. Every send is approved by a person first, whether you or an agent prepared it.
+
+<Callout type="error" title="Not available yet">
+  A person approves the send in the dashboard, which is not built yet. Until it is, you can do steps 1, 2 and 3, but not step 4.
+</Callout>
+
+## Before you start
+
+- A verified domain and a sender on it. See [Add and verify your domain](/setup/domain).
+- Contacts who agreed to marketing email. See [Add a contact with consent](/marketing/add-a-contact).
+- Optional: a list, to send to only some of them. See [Group contacts with lists](/marketing/lists).
+- A key with `broadcasts:write` and `broadcasts:read`. The send itself needs `broadcasts:send`.
+
+## 1. Write the draft
+
+`POST /v1/broadcasts` makes a draft. A draft sends nothing and needs no approval.
+
+<include lang="bash">../../../snippets/create-broadcast.curl.sh</include>
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | Yes | 1 to 100 characters, for you to tell broadcasts apart. Readers do not see it. |
+| `senderId` | Yes | A sender of your account, such as `snd_...` |
+| `subject` | Yes | 1 to 200 characters, on one line |
+| `bodyText` | Yes | The plain text version, up to 100,000 characters |
+| `bodyHtml` | No | The HTML version, up to 200,000 characters |
+| `listId` | No | Send only to this list. Without it, the broadcast goes to every subscribed contact. |
+
+The answer is the draft, with `"status": "draft"` and `"revision": 1`. Send an `Idempotency-Key` header to make a retry safe.
+
+<Callout title="Do not add an unsubscribe link">
+  AltSend adds a one-click unsubscribe link and the `List-Unsubscribe` headers to every email when it is sent.
+</Callout>
+
+To change the draft, use `PATCH /v1/broadcasts/{id}` with only the fields to change. Each real change makes a new `revision`. To drop it, use `DELETE /v1/broadcasts/{id}`. Its status becomes `discarded`.
+
+## 2. Check it
+
+`GET /v1/broadcasts/{id}/preview` shows the email as readers will see it, and lists anything that would stop it. It sends nothing.
+
+```json
+{
+  "id": "bct_...",
+  "status": "draft",
+  "revision": 1,
+  "from": { "name": "Example News", "address": "news@example.com" },
+  "subject": "What is new in December",
+  "text": "Hello. Here is the news.",
+  "html": "<p>Hello. Here is the news.</p>",
+  "senderDomainVerified": true,
+  "problems": []
+}
+```
+
+Fix every entry in `problems`, and make sure `senderDomainVerified` is `true`. The unsubscribe link is not shown, because each reader gets their own.
+
+## 3. Ask for approval
+
+<include lang="bash">../../../snippets/request-broadcast-send.curl.sh</include>
+
+Before it saves a request, AltSend checks that the broadcast is a draft, that the sender's domain is verified, and that at least one person can get it. Then it answers `202 Accepted`:
+
+```json
+{
+  "id": "bct_...",
+  "revision": 1,
+  "status": "draft",
+  "recipients": 1204,
+  "approval": { "id": "apr_...", "status": "pending" }
+}
+```
+
+`recipients` is how many people qualify right now. Follow the request with `GET /v1/approvals/{id}`. See [Approval](/key-terms/approval).
+
+<Callout type="warn" title="An edit needs a new approval">
+  The approval is for this exact revision. If you change the draft after a person approves it, ask again.
+</Callout>
+
+## 4. Send it
+
+When the approval is `approved`, call the send route. It takes no body, so nothing can change what was approved.
+
+<include lang="bash">../../../snippets/send-broadcast.curl.sh</include>
+
+```json
+{ "id": "bct_...", "revision": 1, "status": "sending", "recipients": 1204, "queued": true }
+```
+
+- The approval is used once. A second call gets `409 broadcast_not_draft`.
+- `recipients` is counted at this moment, so it can differ from the number at approval time.
+- If `queued` is `false`, the emails are saved and will be queued again later. **Do not call send again.**
+- A paused marketing stream stops the send with `409 stream_paused`. See [Auto-pause](/key-terms/auto-pause).
+
+## When it fails
+
+| Status | Code | What it means |
+|---|---|---|
+| 400 | `invalid_broadcast` | A name, subject or body is empty, too long or has a character that is not allowed |
+| 403 | `sender_domain_not_verified` | Finish the domain setup, or pick another sender |
+| 404 | `sender_not_found`, `list_not_found` | The sender or list is not in your account |
+| 409 | `broadcast_not_draft` | The broadcast was discarded or is already sending |
+| 409 | `broadcast_no_recipients` | Nobody has agreed to marketing email and is not blocked |
+| 409 | `approval_required` | No approval for this revision yet, or the key is in the `blocked` mode |
+| 409 | `stream_paused` | The marketing stream is paused |
+| 429 | `key_limit_reached` | The key used its daily limit |
+
+## Next
+
+- [Read broadcast results](/marketing/broadcast-results)
+- [Cancel a broadcast](/marketing/cancel-a-broadcast)

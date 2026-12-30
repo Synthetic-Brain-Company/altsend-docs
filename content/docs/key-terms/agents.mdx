@@ -1,0 +1,27 @@
+---
+title: Agent and agent key
+description: An agent is an AI that prepares work. An agent key is the limited key it uses.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+An **agent** is an AI that prepares work, such as a draft newsletter or a list. An **agent key** is an ordinary API key with tighter limits, which the agent uses.
+
+## What makes an agent key
+
+- Only the scopes the agent needs.
+- An **approval mode**: whether the key may ask a person to approve something.
+- A **daily limit** on changes. Sending email is never counted.
+- A **kill switch**: you can pause the key at once.
+
+An agent never sends a broadcast or releases a held send without a person's approval.
+
+## Next
+
+- [How agents work](/agents/how-agents-work)
+- [Give an agent its own key](/agents/agent-keys)

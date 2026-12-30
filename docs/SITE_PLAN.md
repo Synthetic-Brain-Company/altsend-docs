@@ -2,6 +2,8 @@
 
 29 Dec 2026 · Mridu
 
+**The list of sections and pages is now in `docs/STRUCTURE.md` (30 Dec 2026).** The sidebar list further down is the older plan.
+
 ## In short
 
 The AltSend docs site will use **Fumadocs**, built as a **static site** and hosted on **Cloudflare** at `docs.<domain>`. The site is plain files, so no server runs and there is nothing to attack or pay for as traffic grows.

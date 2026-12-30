@@ -1,0 +1,14 @@
+{
+  "title": "Marketing email",
+  "pages": [
+    "add-a-contact",
+    "import-contacts",
+    "lists",
+    "delete-a-contact",
+    "send-a-broadcast",
+    "broadcast-results",
+    "cancel-a-broadcast",
+    "unsubscribes",
+    "segments"
+  ]
+}

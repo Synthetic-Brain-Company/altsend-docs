@@ -1,0 +1,120 @@
+---
+title: Give an agent its own key
+description: Give each agent its own key, with only the scopes it needs, an approval mode, a daily limit and a kill switch.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+An agent key is an ordinary [API key](/setup/api-key) with the guard rails turned up. A key has scopes, never a role, so it can only do what you gave it.
+
+## Make a key for an agent
+
+`POST /v1/keys` needs `keys:write`.
+
+<include lang="bash">../../../snippets/create-agent-key.curl.sh</include>
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | Yes | 1 to 100 characters, such as "Support agent" |
+| `scopes` | Yes | At least one scope. Give only what the agent needs. |
+| `approvalMode` | No | `pending_approval` (the default) or `blocked`. See below. |
+| `dailyWriteLimit` | No | The most changes the key may make in one UTC day, 1 to 1,000,000, or `null` for no limit |
+
+The answer holds the secret, once:
+
+```json
+{
+  "id": "key_...",
+  "name": "Support agent",
+  "scopes": ["emails:read", "contacts:read"],
+  "last4": "z9Y8",
+  "approvalMode": "pending_approval",
+  "dailyWriteLimit": 200,
+  "secret": "sk_..."
+}
+```
+
+<Callout type="warn" title="Save the secret now">
+  AltSend stores only a hash of the secret, so nobody can show it again. Put it in your agent's secret store at once. If the answer is lost, revoke the key and make a new one.
+</Callout>
+
+## Pick the scopes
+
+Start small. Add a scope when the agent needs it, not before.
+
+| Agent | Scopes |
+|---|---|
+| Support agent that looks up emails | `emails:read`, `contacts:read` |
+| Agent that sends receipts | `emails:send` |
+| Agent that manages your list | `contacts:read`, `contacts:write`, `lists:read`, `lists:write` |
+| Agent that prepares newsletters | `broadcasts:read`, `broadcasts:write`, `lists:read`, `approvals:read` |
+
+Some scopes need extra care:
+
+- `contacts:subscribe` lets the key record that people agreed to marketing email. Only give it to an agent that sees real consent, such as your sign-up form.
+- `broadcasts:send` lets the key start a send that a person already approved. It never replaces the approval.
+- `keys:write` lets the key make and switch off keys. A key can never give `keys:write` to another key. Only a person can make a key that makes keys.
+
+## A key can only make a weaker key
+
+When a key makes another key:
+
+- It can give only scopes it has itself.
+- A `blocked` key can make only `blocked` keys.
+- A key with a daily limit must give the new key a limit that is the same or lower.
+
+So an agent can never make itself stronger by making a new key.
+
+## Approval mode
+
+| Mode | When the key asks for something that needs a person |
+|---|---|
+| `pending_approval` | A request is saved, and waits for a person. This is the default. |
+| `blocked` | The key may not ask at all. The call gets `409 approval_required`. |
+
+Use `blocked` for an agent that should never be able to put a request in front of you, such as a support agent.
+
+## The daily limit
+
+`dailyWriteLimit` caps how many changes the key can make in one UTC day: contacts, lists, domains, keys, drafts. When the key reaches it, the next change gets `429 key_limit_reached` and nothing is saved.
+
+- **Sending email is never counted or stopped.** A limit can never hold a transactional email.
+- Reads are never counted.
+- Pausing and revoking keys are not counted, so a key at its limit can still be switched off.
+- The limit is soft. Two calls at the same moment can both pass at the edge.
+
+Only a person can change the mode or the limit after the key is made.
+
+## Stop an agent
+
+If an agent does something you did not expect, pause its key at once. See [Stop an agent at once](/agents/stop-an-agent).
+
+## Swap a key for a new one
+
+Swap keys on a schedule, or at once if a secret may have leaked. `POST /v1/keys/{id}/rotate` makes a new key with the same name, scopes, mode and limit, and stops the old one.
+
+<include lang="bash">../../../snippets/rotate-key.curl.sh</include>
+
+- Send `{}` to stop the old key at once.
+- Send `oldKeyExpiresAt` to keep the old key working until then, so your agent can move to the new key first. After that time, the old key gets `401 key_expired`.
+- The answer has the new `secret`, once.
+
+A key cannot swap a key that has `keys:write`, or a paused key. A person does that. An old key that is revoked, expired or paused gets `409 key_not_active`.
+
+<Callout title="If the answer is lost">
+  The new key exists, but nobody has its secret. Revoke it, then rotate again. If the call failed partway, both keys may work: check `GET /v1/keys` and revoke the one you do not need.
+</Callout>
+
+## See your keys
+
+`GET /v1/keys` and `GET /v1/keys/{id}` need `keys:read`. They show the name, scopes, last 4 characters, mode, limit, and when the key was made, paused or revoked. They never show a secret.
+
+## Next
+
+- [Stop an agent at once](/agents/stop-an-agent)
+- [What agents can never do](/agents/limits)

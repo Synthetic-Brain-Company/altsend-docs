@@ -1,0 +1,65 @@
+---
+title: API introduction
+description: The API's address, how to sign requests with a key, the data format, IDs and errors.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+These are the rules that every route follows.
+
+## Address
+
+The API's public address is not set yet. The examples read it from `ALTSEND_API_URL`. The routes in these docs start with `/v1`.
+
+## Signing in
+
+Every request needs a key in the `Authorization` header:
+
+```http
+Authorization: Bearer sk_...
+```
+
+See [Create an API key](/setup/api-key).
+
+## Format
+
+- The API takes JSON and answers with JSON. Field names are in `camelCase`.
+- Times are in UTC, such as `2026-12-22T09:00:00Z`.
+- A field that a route does not know is refused.
+
+## IDs
+
+Every object has an ID that starts with a short prefix, so you can tell what it is at a glance.
+
+| Prefix | What it is |
+|---|---|
+| `msg_` | An email (a message to one address) |
+| `evt_` | An event: news about one email, such as delivered or bounced |
+| `dom_` | A sending domain |
+| `snd_` | A sender identity: a from address and the name people see |
+| `key_` | An API key |
+| `ctc_` | A contact |
+| `bct_` | A broadcast |
+| `apr_` | An approval request |
+| `lst_` | A list |
+| `cns_` | A consent record |
+| `sup_` | A blocked address (a suppression) |
+| `pau_` | A stream pause |
+| `act_` | An entry in the activity log |
+| `usr_` | A person |
+
+The rest of the ID is letters and digits. Treat an ID as a closed box: store it and send it back, but do not build or parse one.
+
+## Errors
+
+Every error has the same shape, with a `code` your program can read. See [Errors](/reference/errors).
+
+## Next
+
+- [Errors](/reference/errors)
+- [Lists, pages and filters](/reference/pagination)

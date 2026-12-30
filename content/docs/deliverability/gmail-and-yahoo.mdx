@@ -1,0 +1,45 @@
+---
+title: Gmail and Yahoo rules for bulk senders
+description: What Gmail and Yahoo ask of people who send a lot of email, and what AltSend does about it.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  AltSend is not live yet. This page needs a check by an engineer before launch.
+</Callout>
+
+Gmail and Yahoo publish rules for senders. If you break them, your email can be refused or go to spam.
+
+## What they ask
+
+| Rule | Gmail | Yahoo |
+|---|---|---|
+| Who counts as a bulk sender | 5,000 or more messages a day to Gmail accounts | No number is given |
+| SPF and DKIM | Both, for bulk senders. One of them for everyone else. | The same |
+| DMARC | Needed for bulk senders. `p=none` is enough. | The same |
+| From address | Its domain must match the SPF or the DKIM domain | The same |
+| Spam rate | Below 0.30%. Gmail advises below 0.10%. | Below 0.3% |
+| Unsubscribe | One click for marketing email, and a link you can see | The same, and act on it within 2 days |
+
+These rules can change. Read them at the source: [Google](https://support.google.com/a/answer/81126) and [Yahoo](https://senders.yahooinc.com/best-practices/). Last read on 30 Dec 2026.
+
+## What AltSend does
+
+- **Unsubscribe:** every marketing email gets a one-click unsubscribe link and the `List-Unsubscribe` headers. A press on the button unsubscribes the address. See [Handle unsubscribes](/marketing/unsubscribes).
+- **DKIM:** you add three records when you [verify your domain](/setup/domain).
+- **Spam rate:** AltSend pauses a stream at a complaint rate of 0.08%, once it has sent 1,000 emails in 30 days. See [Auto-pause](/key-terms/auto-pause). Gmail measures its rate in its own way, so watch both.
+
+## What you do
+
+- Add a [DMARC record](/deliverability/dmarc).
+- Email only people who asked for it.
+
+<Callout type="warn" title="SPF is not confirmed yet">
+  We have not yet confirmed how the SPF check works for email sent through AltSend. This page will say so once it is confirmed.
+</Callout>
+
+## Next
+
+- [My emails go to spam](/deliverability/spam)

@@ -1,0 +1,12 @@
+{
+  "title": "AI agents",
+  "pages": [
+    "how-agents-work",
+    "agent-keys",
+    "limits",
+    "approvals",
+    "stop-an-agent",
+    "mcp",
+    "built-in-agents"
+  ]
+}

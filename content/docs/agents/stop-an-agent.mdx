@@ -1,0 +1,40 @@
+---
+title: Stop an agent at once
+description: Pause or revoke an agent's key, stop a broadcast that is sending, and check what the agent did.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+If an agent does something you did not expect, stop its key first and look into it after. To pause or revoke a key, the key you use needs the `keys:write` scope.
+
+## 1. Pause the key
+
+<include lang="bash">../../../snippets/pause-key.curl.sh</include>
+
+From then on, every call with that key gets `403 key_paused`, reads too. It is safe to repeat.
+
+<Callout type="error" title="No way to start it again yet">
+  Only a person can resume a paused key, in the dashboard, and the dashboard is not built yet. Make a new key for the agent when you are ready.
+</Callout>
+
+## Or end the key for good
+
+`DELETE /v1/keys/{id}` revokes it. The next call gets `401 invalid_key`. The key stays in the list, so the activity log still points at it.
+
+## 2. Stop what is still going
+
+If the agent's work includes a broadcast that is sending, [cancel it](/marketing/cancel-a-broadcast). If it left approval requests, do not approve them.
+
+## 3. Check what it did
+
+Read the [activity log](/measure/activity-log) with the agent's key ID as `actorId`.
+
+## Next
+
+- [Give an agent its own key](/agents/agent-keys)
+- [Security](/account/security)

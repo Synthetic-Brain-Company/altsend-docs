@@ -1,0 +1,50 @@
+---
+title: Email and its status
+description: What queued, sent, delivered, bounced, complained and failed mean, and what each event says.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+An email is one message to one address. Its **status** says where it stands now. Its **events** say what happened to it.
+
+## Statuses
+
+| Status | Meaning |
+|---|---|
+| `queued` | Saved and waiting to be sent |
+| `sent` | AltSend sent the email |
+| `delivered` | The receiving mail server accepted it |
+| `bounced` | The receiving server refused it |
+| `complained` | The person marked it as spam |
+| `failed` | It could not be sent. `failureCode` says why. |
+
+A status only moves forward. A late "delivered" report never undoes a bounce. If an email is accepted for sending and then refused, a `queued` or `sent` email moves to `failed`.
+
+## Events
+
+An event is one report about one email.
+
+| Event | Meaning |
+|---|---|
+| `delivered` | The receiving server accepted the email |
+| `hard_bounce` | The address does not work, for good |
+| `soft_bounce` | A short-lived problem, such as a full mailbox |
+| `complaint` | The person marked it as spam |
+| `reject` | The email was accepted for sending, then refused. The status becomes `failed`. |
+| `delivery_delay` | Delivery is late and will be tried again. Nothing else changes. |
+
+The time of an event, `occurredAt`, is when it happened, not when AltSend saved it.
+
+<Callout title="No webhooks yet">
+  AltSend cannot push events to your server yet. You read them with the API.
+</Callout>
+
+## Next
+
+- [Check whether an email arrived](/send/check-delivery)
+- [Find emails that failed](/send/failed-emails)

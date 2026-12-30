@@ -1,0 +1,51 @@
+---
+title: See and lift a stream pause
+description: Find out why a stream paused, read the history, and learn how a person restarts it.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+When a stream is paused, find out why before anything else.
+
+## See the pause
+
+`GET /v1/streams` shows whether each stream is running or paused, and why. See [Transactional and marketing email](/key-terms/streams).
+
+`GET /v1/streams/pauses` is the history: every pause, when it began, why, and when a person lifted it. It needs `emails:read`.
+
+<include lang="bash">../../../snippets/list-pauses.curl.sh</include>
+
+```json
+{
+  "data": [
+    {
+      "id": "pau_...",
+      "stream": "marketing",
+      "reason": "complaint_rate",
+      "pausedAt": "2026-12-22T09:00:00.000Z",
+      "liftedAt": null
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+Filter with `stream`, `reason`, `status` (`active` or `lifted`), `since` and `until` (when it began), and `liftedSince` and `liftedUntil` (when it was lifted). Read one pause with `GET /v1/streams/pauses/{id}`.
+
+## Lift a pause
+
+**Only a person can lift a pause**, in the dashboard. No API key can, whatever its scopes, and an agent cannot either. Before lifting it, find out what went wrong: a bought list, an old list nobody has emailed in years, or a broken sign-up form are the usual causes.
+
+<Callout type="error" title="Not available yet">
+  The dashboard is not built yet, so a pause cannot be lifted yet. The email and the banner that tell you about a pause are not built yet either.
+</Callout>
+
+## Next
+
+- [Keep bounces and complaints low](/deliverability/bounces-and-complaints)
+- [Auto-pause](/key-terms/auto-pause)

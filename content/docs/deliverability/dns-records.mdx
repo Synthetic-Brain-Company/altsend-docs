@@ -1,0 +1,32 @@
+---
+title: DNS records in plain words
+description: What SPF, DKIM and DMARC are, and why inboxes check them.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  AltSend is not live yet. This page needs a check by an engineer before launch.
+</Callout>
+
+DNS is the public address book of the internet. A **DNS record** is one line in it about your domain. Inboxes read a few of these lines to check that an email really comes from you.
+
+## The three checks
+
+| Name | The question it answers |
+|---|---|
+| SPF | May this server send mail for the domain? |
+| DKIM | Was this email signed for the domain, and left unchanged? |
+| DMARC | What should an inbox do if the checks fail, and does the From address match? |
+
+## What AltSend asks you to add
+
+To verify a domain you add three `CNAME` records. These are **DKIM** records. See [Add and verify your domain](/setup/domain).
+
+DMARC is one more record that you add yourself. See [Set up DMARC](/deliverability/dmarc).
+
+## Next
+
+- [Set up DMARC](/deliverability/dmarc)
+- [Gmail and Yahoo rules](/deliverability/gmail-and-yahoo)

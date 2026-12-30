@@ -1,0 +1,52 @@
+---
+title: Set up DMARC
+description: "Add a DMARC record step by step: start by only watching, then get stricter."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  AltSend is not live yet. This page needs a check by an engineer before launch.
+</Callout>
+
+A DMARC record tells inboxes what to do with email that fails the checks. Start by only watching, so no real email gets lost.
+
+## Before you start
+
+- Your domain is [verified](/setup/domain).
+- You can edit DNS records for the domain.
+- Check that the domain has no DMARC record yet. A domain must have only one.
+
+## 1. Start by watching
+
+Add a `TXT` record. Use your own domain and an inbox that you read:
+
+| Type | Name | Value |
+|---|---|---|
+| `TXT` | `_dmarc.example.com` | `v=DMARC1; p=none; rua=mailto:dmarc@example.com` |
+
+`p=none` changes nothing about delivery. `rua` is where inbox providers send their daily reports.
+
+## 2. Read the reports
+
+Wait a few weeks. Check that every service that sends for your domain passes: AltSend, your office email and any other tool.
+
+## 3. Get stricter
+
+| Value | What inboxes do with email that fails |
+|---|---|
+| `p=quarantine` | Put it in spam |
+| `p=reject` | Refuse it |
+
+Move to `quarantine`, watch the reports again, then move to `reject`.
+
+<Callout type="warn" title="Go slowly">
+  A strict policy set too early can make your own real email disappear.
+</Callout>
+
+A record on your main domain also covers its subdomains, unless a subdomain has its own record.
+
+## Next
+
+- [Gmail and Yahoo rules](/deliverability/gmail-and-yahoo)

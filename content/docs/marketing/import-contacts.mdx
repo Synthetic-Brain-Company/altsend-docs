@@ -1,0 +1,91 @@
+---
+title: Import contacts
+description: Add up to 10,000 contacts in one call, record their consent, and put them on a list. Imports over 1,000 addresses need a person to approve.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+`POST /v1/contacts/import` adds many contacts in one call. Use it to bring in an existing list, such as the subscribers of the email tool you are leaving.
+
+## Before you start
+
+- A key with `contacts:write`.
+- Add `contacts:subscribe` if the people agreed to marketing email and you want to record it.
+- Add `lists:write` if you want to put them on a list.
+- Your addresses as a JSON array, 1 to 10,000 per call. Split bigger lists into more calls.
+
+## 1. Send the import
+
+<include lang="bash">../../../snippets/import-contacts.curl.sh</include>
+
+| Field | Required | Meaning |
+|---|---|---|
+| `contacts` | Yes | 1 to 10,000 objects, each with one field, `email` |
+| `subscribe` | No | `true` records that all of these people agreed to marketing email. Needs `contacts:subscribe` and a `consentNote`. |
+| `consentNote` | With `subscribe: true` | How they agreed, in 1 to 500 characters. One note for the whole import. |
+| `listId` | No | Also puts every contact of the import on this list. Needs `lists:write`. |
+
+<Callout type="warn" title="Only import real consent">
+  Use `subscribe: true` only for people who agreed to marketing email from you. If you are not sure about some of them, import them without `subscribe`. They are stored, but they get no marketing email.
+</Callout>
+
+## 2. Read the answer
+
+Up to 1,000 different addresses import at once, with `200 OK`:
+
+```json
+{ "status": "imported", "total": 3, "created": 2, "existing": 1, "subscribed": 2, "skippedSuppressed": 0, "addedToList": 3 }
+```
+
+| Field | Meaning |
+|---|---|
+| `total` | Different addresses in the call. The same address twice counts once. |
+| `created` | New contacts. They start as `never_subscribed`, unless the import subscribes them. |
+| `existing` | Addresses that were already contacts. Only `subscribe` changes them. |
+| `subscribed` | Contacts subscribed by this call. Each gets its own consent record with the source `import` and your note. |
+| `skippedSuppressed` | Blocked addresses left out when `subscribe` is `true`. They are not added. |
+| `addedToList` | Contacts that are new on the list |
+
+## Imports over 1,000 addresses
+
+An import of more than 1,000 different addresses needs a person to approve it first. The first call imports **nothing** and answers `202 Accepted`:
+
+```json
+{ "status": "approval_pending", "total": 1500, "approval": { "id": "apr_...", "status": "pending" } }
+```
+
+1. An owner or an admin approves the request.
+2. You send **the same call again**: the same addresses, `subscribe`, `consentNote` and `listId`. It imports and answers `200 OK`.
+
+The approval is for that exact set of addresses and that list. The order of the rows and the case of the letters do not matter, but one address more or less needs a new approval. An approval works once.
+
+You can follow the request with `GET /v1/approvals/{id}`. A key whose approval mode is `blocked` cannot ask, and gets `409 approval_required`.
+
+<Callout type="error" title="Not available yet">
+  A person approves requests in the dashboard, which is not built yet. Until then, imports are limited to 1,000 addresses per call.
+</Callout>
+
+## When it fails
+
+Every address is checked before anything is saved. One bad address stops the whole import, and nothing is imported.
+
+| Status | Code | What it means |
+|---|---|---|
+| 400 | `invalid_email` | An address is not valid. `field` gives its place, such as `contacts.2.email`. |
+| 400 | `invalid_import` | The list is empty or has more than 10,000 contacts |
+| 400 | `invalid_note` | `subscribe` is `true` without a valid note, or a note came without `subscribe` |
+| 403 | `missing_scope` | A scope is missing for what you asked |
+| 404 | `list_not_found` | The `listId` is not one of your lists |
+| 413 | `request_too_large` | The body is too big. Send fewer contacts per call. |
+
+The import is safe to repeat: a second call creates nothing new. It does not read an `Idempotency-Key`.
+
+## Next
+
+- [Group contacts with lists](/marketing/lists)
+- [Write and send a broadcast](/marketing/send-a-broadcast)

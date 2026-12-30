@@ -1,6 +1,6 @@
 ---
-title: AltSend Docs
-description: Send transactional and marketing email through one API, with agents that prepare work and people who approve it.
+title: Welcome to AltSend
+description: What AltSend is, who it is for, and where each part of these docs is.
 status: draft
 ---
 
@@ -16,32 +16,35 @@ AltSend is an email platform for people who build software. You send transaction
 
 AltSend is built around two rules. Every part of the product keeps them.
 
-1. **Transactional mail is never held.** Plan limits, the marketing limits and the marketing safeguards never delay or block a transactional email. A paused marketing stream does not touch transactional mail. A few things can still stop one, such as a blocked address: see [Streams](/concepts/streams).
+1. **Transactional mail is never held.** Plan limits, the marketing limits and the marketing safeguards never delay or block a transactional email. A paused marketing stream does not touch transactional mail. A few things can still stop one, such as a blocked address: see [Transactional and marketing email](/key-terms/streams).
 2. **Agents prepare, people approve.** An AI agent, an agent key or a tool can draft a broadcast or ask for a big change. It can never send a broadcast or release a held send on its own. A person approves first.
 
 ## Where to start
 
 <Cards>
-  <Card title="Send your first email" href="/get-started/send-your-first-email">
+  <Card title="Quickstart" href="/setup/quickstart">
     Get a key, verify a domain and send one email.
   </Card>
-  <Card title="How AltSend works" href="/concepts/how-it-works">
+  <Card title="How AltSend works" href="/introduction/how-altsend-works">
     What happens between your request and the inbox.
   </Card>
-  <Card title="API keys and scopes" href="/get-started/api-keys">
-    How keys work, and how to give each one only what it needs.
-  </Card>
-  <Card title="Glossary" href="/reference/glossary">
+  <Card title="Key terms" href="/key-terms/glossary">
     What the words in these docs mean.
   </Card>
   <Card title="Errors" href="/reference/errors">
-    The one error shape, and what to do about each code.
+    What to do about each error code.
   </Card>
 </Cards>
 
-## What you need to know first
+## How these docs are laid out
 
-- The API takes JSON and answers with JSON. Field names are in `camelCase`.
-- Every request needs an API key in the `Authorization` header.
-- The API answers before the email is sent. It checks your request, saves it, queues it and answers. The email goes out a moment later.
-- Times are in UTC.
+| Section | What you find there |
+|---|---|
+| Setup | The steps from nothing to a first real email |
+| Key terms | One short page for each word |
+| Send transactional email | Jobs for receipts, resets and sign-in links |
+| Marketing email | Jobs for newsletters and product news |
+| AI agents | What an agent may do, and where a person steps in |
+| Reach the inbox | How to keep your email out of spam |
+| Watch and measure | What happened after you sent |
+| API reference | Exact facts: errors, limits, scopes |

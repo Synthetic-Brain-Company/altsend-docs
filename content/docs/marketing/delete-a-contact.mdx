@@ -1,0 +1,33 @@
+---
+title: Delete a contact
+description: Delete a contact that has no history, after a person approves. To stop email, block the address instead.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Only a contact with no emails and no consent record can be deleted.
+
+## How it works
+
+`DELETE /v1/contacts/{id}` deletes a contact, but only one that has **no emails and no consent record**, such as one made by a wrong import. Those records are the history of what you sent and who agreed, so a contact that has them is kept, and you get `409 contact_has_history`. To stop emailing such a person, block the address instead.
+
+A delete needs the `contacts:delete` scope and a person's approval:
+
+1. The first call saves an approval request and answers `202 Accepted`. Nothing is deleted.
+2. An owner or an admin approves it.
+3. You send the same call again. The contact is deleted and the answer is `200 OK`.
+
+A deleted address that was blocked stays blocked.
+
+<Callout type="error" title="Not available yet">
+  A person approves requests in the dashboard, which is not built yet. Until then, a contact cannot be deleted.
+</Callout>
+
+## Next
+
+- [Handle unsubscribes](/marketing/unsubscribes)

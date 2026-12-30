@@ -1,0 +1,27 @@
+{
+  "title": "Key terms",
+  "pages": [
+    "---Sending---",
+    "email-status",
+    "streams",
+    "domains-and-senders",
+    "safe-retries",
+    "---Audience---",
+    "contact",
+    "active-contact",
+    "consent",
+    "list",
+    "segment",
+    "broadcast",
+    "suppression",
+    "---Safety---",
+    "bounces-and-complaints",
+    "auto-pause",
+    "approval",
+    "activity-log",
+    "---Access---",
+    "api-keys-and-scopes",
+    "agents",
+    "glossary"
+  ]
+}

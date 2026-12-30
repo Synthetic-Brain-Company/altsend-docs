@@ -1,0 +1,41 @@
+---
+title: Read broadcast results
+description: See how many emails of a broadcast were delivered, bounced, marked as spam or failed.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Once a broadcast is sending, you can read what happened to it.
+
+## Read the results
+
+`GET /v1/broadcasts/{id}/results` shows what happened. It needs `broadcasts:read`.
+
+```json
+{
+  "id": "bct_...",
+  "status": "sent",
+  "recipients": 1200,
+  "counts": { "queued": 0, "sent": 40, "delivered": 1100, "bounced": 20, "complained": 2, "failed": 38 },
+  "failures": [
+    { "code": "recipient_suppressed", "count": 30 },
+    { "code": "recipient_not_subscribed", "count": 8 }
+  ]
+}
+```
+
+- The counts change as news comes back from mailbox providers, so read again later.
+- `failed` emails were never sent. `failures` says why, most common first.
+- **`sent` does not mean every email arrived.** It means every email left AltSend or failed. A broadcast held by a pause stays `sending`.
+
+For counts over time, use `GET /v1/stats?broadcastId=bct_...`. See [Stats](/measure/stats).
+
+## Next
+
+- [Find emails that failed](/send/failed-emails)
+- [Stats](/measure/stats)

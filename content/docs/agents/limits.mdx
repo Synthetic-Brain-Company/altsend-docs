@@ -1,0 +1,67 @@
+---
+title: What agents can never do
+description: The hard limits on agents and keys in AltSend. No scope, setting or prompt can lift them.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+These limits are built into AltSend. Every way in (the API, the dashboard and the planned MCP server) follows them, so no scope, setting or clever prompt can get around them. If an agent ever manages one of these, it is a bug.
+
+## An agent cannot approve
+
+- No key can approve or reject an approval request, whatever its scopes.
+- Only a person who is an owner or an admin decides, in the dashboard.
+- A key can take back its own request, but nothing more.
+
+## An agent cannot send marketing email without a person
+
+- A broadcast goes out only after a person approves that exact revision.
+- An edit after the approval needs a new approval.
+- An approval works once.
+- The `broadcasts:send` scope only lets the key start a send that a person approved. It never replaces the approval.
+
+## An agent cannot undo a block
+
+- No route removes a blocked address. Bounces, spam complaints, unsubscribes and blocks by hand stay.
+- No route lifts a paused stream. A person does that.
+- No route resumes a paused key. A person does that.
+
+## An agent cannot make itself stronger
+
+- A key can give another key only scopes it has itself.
+- No key can give `keys:write`.
+- A `blocked` key can only make `blocked` keys, and a key with a daily limit can only make keys with the same or a lower limit.
+- A key cannot swap a key that has `keys:write`, or a paused key.
+- Only a person can change a key's approval mode or daily limit.
+
+## An agent cannot add consent that does not exist
+
+- Putting someone on a list never subscribes them.
+- Recording consent needs the `contacts:subscribe` scope and a note that says how the person agreed.
+- An import that subscribes people skips any address that is blocked.
+
+## An agent cannot delete history
+
+- A contact with sent email or recorded consent cannot be deleted. Block the address instead.
+- Deleting a contact, a list or a sender, or removing a domain, needs a person.
+- The activity log cannot be changed through the API.
+
+## An agent cannot see secrets
+
+- A key's secret is shown once, when it is made, and never again.
+- The activity log never holds an address, a message body or a key.
+- In the planned MCP server and built-in agents, a key will never reach the AI model. The tool uses it inside AltSend and returns only the result.
+
+<Callout title="What agents can always do">
+  Stopping is always allowed, without approval and even at the daily limit: pause or revoke a key, stop a broadcast, withdraw a request. When something looks wrong, an agent can always help make it safe.
+</Callout>
+
+## Next
+
+- [How agents work](/agents/how-agents-work)
+- [Give an agent its own key](/agents/agent-keys)

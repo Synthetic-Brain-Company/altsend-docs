@@ -1,0 +1,38 @@
+---
+title: Send from different addresses
+description: Add sender identities on your domain, each with a from address and the name people see.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Make one [sender identity](/key-terms/domains-and-senders) for each address you send from, such as one for receipts and one for news.
+
+## Make a sender
+
+A sender identity is a from address on one of your domains plus the name people see in their inbox, such as "Example Team". You can send with `senderId` in place of `from`. Every broadcast needs a sender identity.
+
+`POST /v1/senders` makes one. It needs `domains:write`.
+
+```json
+{ "domainId": "dom_...", "fromEmail": "hello@mail.example.com", "fromName": "Example Team" }
+```
+
+- The address must be on the domain you name. The domain does not have to be verified yet, so you can set up while DNS waits. Sending still needs a verified domain.
+- The name is 1 to 100 characters, with no `@`, `<` or `>`.
+- It is safe to repeat. The same address with another name gets `409 sender_exists`.
+
+To change the name, use `PATCH /v1/senders/{id}` with `{ "fromName": "New Name" }`. You cannot rename a sender while a broadcast that uses it has an open request to send: the call gets `409 sender_in_use`. This way, an email that a person approved never goes out under a different name.
+
+`DELETE /v1/senders/{id}` removes a sender after a person approves, like removing a domain. A sender that any broadcast uses is kept, with `409 sender_in_use`.
+
+List senders with `GET /v1/senders` and read one with `GET /v1/senders/{id}`. Reading needs `domains:read`.
+
+## Next
+
+- [Send an email](/send/send-an-email)
+- [Write and send a broadcast](/marketing/send-a-broadcast)

@@ -1,0 +1,47 @@
+---
+title: Limits
+description: "The most each call can carry: page size, import size, text lengths and daily limits."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+These are the limits that these docs can state today.
+
+## Per call
+
+| What | Limit |
+|---|---|
+| Items on one page of a list | 1 to 100, default 20 |
+| Recipients of one email | 1 |
+| Contacts in one import | 10,000. More than 1,000 different addresses needs approval. |
+| Addresses in one block list | 500 |
+| Contacts added to a list | 1,000 |
+| Contacts unsubscribed | 500 |
+| Events returned with one email | 100 |
+| Time window for stats | 92 days |
+
+## Text lengths
+
+| Field | Most characters |
+|---|---|
+| Names of keys, lists, senders and broadcasts | 100 |
+| Broadcast subject | 200 |
+| `bodyText` of a broadcast | 100,000 |
+| `bodyHtml` of a broadcast | 200,000 |
+| `consentNote` | 500 |
+| `Idempotency-Key` | 255 |
+
+## Keys
+
+A key can have a daily limit of 1 to 1,000,000 changes. Sending email and reading are never counted.
+
+The largest request size and any limit on how fast you may call are not published yet. A body that is too large gets `413 request_too_large`.
+
+## Next
+
+- [Errors](/reference/errors)

@@ -1,0 +1,35 @@
+---
+title: Contact
+description: One email address in your account. Storing contacts is free.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A contact is one email address in your account. AltSend makes a contact for every address you send to, and you can add contacts yourself.
+
+## Subscription status
+
+Every contact has a `subscriptionStatus`:
+
+| Status | Meaning | Gets marketing email? |
+|---|---|---|
+| `never_subscribed` | No agreement recorded. New contacts start here. | No |
+| `subscribed` | The person agreed to marketing email, and AltSend has a record of it | Yes, unless the address is blocked |
+| `unsubscribed` | The person unsubscribed | No |
+
+Transactional email does not look at this status. A contact who unsubscribed still gets receipts and password resets.
+
+## Cost
+
+Stored contacts are free. What counts is how many different addresses you email in a month. See [Active contact](/key-terms/active-contact).
+
+## Next
+
+- [Add a contact with consent](/marketing/add-a-contact)
+- [Consent](/key-terms/consent)
+- [Delete a contact](/marketing/delete-a-contact)

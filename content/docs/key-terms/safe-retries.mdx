@@ -1,0 +1,25 @@
+---
+title: Safe retries
+description: Send the same request twice and still get one email, with the Idempotency-Key header.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Networks fail. If a request times out, you cannot tell whether AltSend saved the email. A **safe retry** means you can send the same request again and still get one email.
+
+## How it works
+
+You add an `Idempotency-Key` header with a value that stands for this one email, such as your order ID. If AltSend has already seen that value in your account, it saves nothing new and answers with the first email's `id`.
+
+## Where it works
+
+`POST /v1/emails` and `POST /v1/broadcasts` read it. Making a key and importing contacts do not.
+
+## Next
+
+- [Retry without sending twice](/send/retry)

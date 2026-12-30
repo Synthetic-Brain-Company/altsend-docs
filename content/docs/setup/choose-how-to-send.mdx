@@ -1,0 +1,40 @@
+---
+title: Choose how to send
+description: Send with plain HTTP requests from curl, Node.js, Python or Go. There is no SDK or SMTP server yet.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+You send email with an HTTP request that carries JSON. Pick your language. Your choice is remembered on other pages.
+
+<Tabs items={['curl', 'Node.js', 'Python', 'Go']} groupId="language" persist>
+  <Tab value="curl">
+    <include lang="bash">../../../snippets/send-email.curl.sh</include>
+  </Tab>
+  <Tab value="Node.js">
+    <include lang="js">../../../snippets/send-email.js</include>
+  </Tab>
+  <Tab value="Python">
+    <include lang="python">../../../snippets/send-email.py</include>
+  </Tab>
+  <Tab value="Go">
+    <include lang="go">../../../snippets/send-email.go</include>
+  </Tab>
+</Tabs>
+
+<Callout title="No SDK and no SMTP yet">
+  Ready-made libraries and sending over SMTP are not built yet. Any language that can make an HTTPS request can send.
+</Callout>
+
+The API's address is not set yet, so the examples read it from `ALTSEND_API_URL`.
+
+## Next
+
+- [Go-live checklist](/setup/go-live-checklist)
+- [Send an email: every field](/send/send-an-email)
