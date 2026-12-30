@@ -1,6 +1,6 @@
 ---
 title: Track an email
-description: The statuses an email moves through, the events Amazon SES reports, and how to find emails that did not arrive.
+description: The statuses an email moves through, the events AltSend records, and how to find emails that did not arrive.
 status: draft
 ---
 
@@ -10,7 +10,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
   This page describes the API as it is built today. It is not live yet.
 </Callout>
 
-Every email has a **status** that says where it stands now, and a list of **events** that say what Amazon SES reported about it. Reading either needs the `emails:read` scope.
+Every email has a **status** that says where it stands now, and a list of **events** that say what happened to it. Reading either needs the `emails:read` scope.
 
 <Callout title="No webhooks yet">
   AltSend cannot push events to your server yet. Read them with the API, as this page shows.
@@ -20,18 +20,18 @@ Every email has a **status** that says where it stands now, and a list of **even
 
 | Status | Meaning |
 |---|---|
-| `queued` | Saved and waiting to go to Amazon SES |
-| `sent` | Amazon SES took the email |
+| `queued` | Saved and waiting to be sent |
+| `sent` | AltSend sent the email |
 | `delivered` | The receiving mail server accepted it |
 | `bounced` | The receiving server refused it |
 | `complained` | The person marked it as spam |
 | `failed` | It could not be sent. `failureCode` says why. |
 
-A status only moves forward. A late "delivered" report never undoes a bounce. There is one exception: if SES takes an email and then refuses to send it, a `queued` or `sent` email moves to `failed`.
+A status only moves forward. A late "delivered" report never undoes a bounce. There is one exception: if an email is accepted for sending and then refused, a `queued` or `sent` email moves to `failed`.
 
 ## Events
 
-An event is one report from Amazon SES about one email.
+An event is one report about one email.
 
 | Event | Meaning |
 |---|---|
@@ -39,10 +39,10 @@ An event is one report from Amazon SES about one email.
 | `hard_bounce` | The address does not work, for good |
 | `soft_bounce` | A short-lived problem, such as a full mailbox |
 | `complaint` | The person marked it as spam |
-| `reject` | SES took the email, then refused to send it. The status becomes `failed` with the code `ses_reject_event`. |
-| `delivery_delay` | SES will try again later. Nothing else changes. |
+| `reject` | The email was accepted for sending, then refused. The status becomes `failed`. |
+| `delivery_delay` | Delivery is late and will be tried again. Nothing else changes. |
 
-The time of an event, `occurredAt`, is when it happened as SES reports it, not when AltSend saved it.
+The time of an event, `occurredAt`, is when it happened, not when AltSend saved it.
 
 ## Read one email
 
@@ -50,7 +50,7 @@ The time of an event, `occurredAt`, is when it happened as SES reports it, not w
 
 <include lang="bash">../../../snippets/get-email.curl.sh</include>
 
-- `sentAt` is `null` until SES takes the email.
+- `sentAt` is `null` until the email is sent.
 - `fromName` is `null` when the email was sent from a plain address.
 - `failureCode` is `null` unless something went wrong.
 - The answer never includes the body of the email.
@@ -66,11 +66,9 @@ When the status is `failed`, `failureCode` gives a short reason. Some of the cod
 | `recipient_suppressed` | The address was blocked before the email went out |
 | `sender_domain_not_verified` | The sending domain stopped being verified, or was removed |
 | `stream_paused` | The stream was paused before the email went out |
-| `ses_rejected` | Amazon SES refused the email |
-| `ses_reject_event` | SES took the email, then refused to send it |
 | `outcome_unknown` | A send was started and never finished, so AltSend cannot tell if it went out |
 
-This list is not complete yet. The full list will be generated from the app.
+This list is not complete yet.
 
 ## Find emails that did not arrive
 
@@ -106,7 +104,7 @@ Each item has the same fields as one email read alone, without the events.
 | `stream` | `transactional` or `marketing` |
 | `since`, `until` | When the event happened |
 
-An event holds no address and no text from SES. To see who an email went to, read the email.
+An event holds no address and no message text. To see who an email went to, read the email.
 
 `GET /v1/events/{id}` reads one event by its ID.
 

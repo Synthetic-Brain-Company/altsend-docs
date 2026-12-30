@@ -81,6 +81,7 @@ Follow `docs/WRITING.md`: US spelling, plain words, short sentences, second pers
 
 ## Never
 
+- Never name on a page what AltSend runs on (the email sending, hosting or database company), and never describe internal parts or settings. Customers must not learn them from the docs.
 - Never put secrets, real API keys, real customer data or real email addresses in a page, snippet, fixture or screenshot. Use `example.com` addresses and keys that start with the documented test prefix.
 - Never add third-party tracking scripts, chat widgets or fonts loaded from another site at runtime. Fonts are self-hosted by `next/font`.
 - Never document a workaround that skips an approval, a safeguard or a limit.

@@ -14,6 +14,8 @@
 ## Names
 
 - "AltSend" is one word, with a capital A and a capital S. Use `altsend` in code and addresses.
+- Never name a supplier or a tool that runs under AltSend (for example the email sending, hosting or database company) on any page, code example or sample answer. Do not describe internal parts or settings.
+- The page `content/docs/reference/glossary.mdx` follows the app's `docs/GLOSSARY.md`. Add a term there when the app adds one.
 - Use the app's terms from its glossary (`contract/glossary.json`): Account, Active contact, Agent, Agent key, Approval request, Broadcast, Hold, Stream, Suppression, Transactional. One term per thing.
 - Stream names are lower case in code (`transactional`, `marketing`) and capitalized in headings.
 
@@ -26,7 +28,7 @@ Every page has frontmatter with `title` and `description` (the description is us
 | Quickstart | Goal, what you need, numbered steps, "it worked if...", next steps |
 | Guide | One task from start to finish. Numbered steps. Ends with a check. |
 | Concept | What it is, why it exists, how it behaves, limits, related pages |
-| Reference | Generated. Do not write by hand. |
+| Reference | Generated from the contract. Until then, the errors and glossary pages are written by hand. |
 | Troubleshooting | The symptom as the heading, then cause, then fix |
 
 ## Callouts

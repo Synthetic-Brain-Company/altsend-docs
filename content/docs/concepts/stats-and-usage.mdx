@@ -80,7 +80,7 @@ AltSend charges for the different addresses you email in a month, not for each e
 ```
 
 - `month` is a calendar month in UTC, like `2026-12`. Leave it out for this month. A bad month gets `400 invalid_month`.
-- An email counts in the month when Amazon SES took it. A queued email, and one that failed before it left, do not count.
+- An email counts in the month when it is sent. A queued email, and one that failed before it was sent, do not count.
 - Someone who got both kinds of email counts once in `total`, and once in each stream.
 - `limit` is your limit of active contacts, or `null`. `remaining` can go below 0.
 
@@ -89,5 +89,5 @@ AltSend charges for the different addresses you email in a month, not for each e
 </Callout>
 
 <Callout type="error" title="Not available yet">
-  Plans and billing are not built yet. Today the limit is one setting for every account. When plans arrive, it will be the limit of your plan.
+  Plans and billing are not available yet. When they are, this will be the limit of your plan.
 </Callout>

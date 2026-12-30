@@ -1,6 +1,6 @@
 ---
 title: Verify a domain
-description: Add your sending domain, put three DNS records at your DNS host, and check that Amazon SES accepts them.
+description: Add your sending domain, put three DNS records at your DNS host, and check that they work.
 status: draft
 ---
 
@@ -36,9 +36,9 @@ The answer is `201 Created`. The domain starts as `pending`, and the answer list
   "createdAt": "2026-12-22T09:00:00.000Z",
   "created": true,
   "dnsRecords": [
-    { "type": "CNAME", "name": "abc123._domainkey.mail.example.com", "value": "abc123.dkim.amazonses.com" },
-    { "type": "CNAME", "name": "def456._domainkey.mail.example.com", "value": "def456.dkim.amazonses.com" },
-    { "type": "CNAME", "name": "ghi789._domainkey.mail.example.com", "value": "ghi789.dkim.amazonses.com" }
+    { "type": "CNAME", "name": "abc123._domainkey.mail.example.com", "value": "abc123.dkim.example.net" },
+    { "type": "CNAME", "name": "def456._domainkey.mail.example.com", "value": "def456.dkim.example.net" },
+    { "type": "CNAME", "name": "ghi789._domainkey.mail.example.com", "value": "ghi789.dkim.example.net" }
   ]
 }
 ```
@@ -49,7 +49,7 @@ The answer is `201 Created`. The domain starts as `pending`, and the answer list
 
 ## 2. Add the three DNS records
 
-At your DNS host, add each record exactly as given: type `CNAME`, the `name`, and the `value`. These are DKIM records. They let inbox providers check that Amazon SES signs your email for your domain.
+At your DNS host, add each record exactly as given: type `CNAME`, the `name`, and the `value`. These are DKIM records. They let inbox providers check that your email is signed for your domain. The values above are examples: use the ones in your own answer.
 
 Lost the records? Read them again at any time:
 
@@ -69,13 +69,13 @@ The answer shows the domain's status and `"changed": true` if it moved. You can 
 
 | Status | Meaning | What to do |
 |---|---|---|
-| `pending` | Amazon SES has not seen the records yet | Wait, then check again |
+| `pending` | The records have not been seen yet | Wait, then check again |
 | `verified` | All three records pass. The domain can send. | Send your first email |
-| `failed` | SES gave up, or does not know the domain | Fix the records, then check again |
+| `failed` | The check failed | Fix the records, then check again |
 | `removed` | You removed the domain. It never sends again. | Add it again to start over |
 
 <Callout type="warn">
-  A `verified` domain can go back to `pending` if SES stops accepting its records, for example after someone deletes them. It stops sending until it passes again.
+  A `verified` domain can go back to `pending` if its records stop working, for example after someone deletes them. It stops sending until it passes again.
 </Callout>
 
 ## 4. Send from the domain
@@ -132,6 +132,6 @@ A removed domain never sends again. Emails queued before the removal fail with `
 | 400 | `invalid_domain` | The name is not a domain, or it is a free mailbox domain |
 | 409 | `domain_taken` | Another account already uses this domain |
 | 404 | `domain_not_found` | No such domain in your account |
-| 503 | `domain_service_unavailable` | Amazon SES could not be reached. Nothing changed. Try again later. |
+| 503 | `domain_service_unavailable` | The domain service could not be reached. Nothing changed. Try again later. |
 
 See [Errors](/reference/errors) for the rest.

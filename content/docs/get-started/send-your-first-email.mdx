@@ -70,7 +70,7 @@ A good request gets `202 Accepted`:
 { "id": "msg_...", "status": "queued", "duplicate": false }
 ```
 
-`202` means the email is saved and queued. It is not sent yet. AltSend never waits for Amazon SES before it answers, so the answer comes back fast even when SES is slow. Keep the `id`: you need it to check the email later.
+`202` means the email is saved and queued. It is not sent yet. AltSend answers without waiting for the email to be sent, so the answer comes back fast. Keep the `id`: you need it to check the email later.
 
 ## 3. Retry safely with an Idempotency-Key
 

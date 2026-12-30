@@ -10,7 +10,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
   This page describes the API as it is built today. It is not live yet. The limits below are the defaults set today.
 </Callout>
 
-If too many of your emails bounce or are marked as spam, mailbox providers start sending all your email to spam, and Amazon SES can stop your sending. Auto-pause stops this early. When a stream's numbers go bad, AltSend pauses that stream until a person looks into it.
+If too many of your emails bounce or are marked as spam, mailbox providers start sending all your email to spam, and your sending can be blocked. Auto-pause stops this early. When a stream's numbers go bad, AltSend pauses that stream until a person looks into it.
 
 Auto-pause is on for every account. You cannot turn it off.
 
@@ -20,7 +20,7 @@ Auto-pause is on for every account. You cannot turn it off.
 |---|---|---|---|
 | `complaint_rate` | Spam complaints, as a share of the emails sent in the last 30 days | 0.08% (8 in 10,000) | 1,000 emails in the 30 days |
 | `bounce_rate` | Hard bounces in the latest 500 transactional emails | 4% | 200 emails |
-| `ses_block` | Amazon SES says the account cannot send | At once | Nothing |
+| Sending block | Sending is blocked on AltSend's side | At once | Nothing |
 
 - Each stream is judged on its own numbers, and only that stream pauses. A paused marketing stream never stops transactional email.
 - Complaints are judged for both streams. Bounces are judged for transactional email today.
@@ -34,7 +34,7 @@ Auto-pause is on for every account. You cannot turn it off.
 
 - **Transactional paused:** `POST /v1/emails` answers `409 stream_paused` and saves nothing. Emails that were already queued are held, not lost.
 - **Marketing paused:** a broadcast cannot start, and gets `409 stream_paused`. Emails of a broadcast that was sending are held, and the broadcast stays `sending`.
-- **An SES block:** the email that met the block is not failed. It is held with the others.
+- **A sending block:** the email that met the block is not failed. It is held with the others.
 
 Held emails go out once a person lifts the pause.
 

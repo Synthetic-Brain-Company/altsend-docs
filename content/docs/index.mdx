@@ -10,7 +10,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
   AltSend is not live yet. These pages describe the API as it is built today, and they may change before launch.
 </Callout>
 
-AltSend is an email platform for people who build software. You send transactional email (receipts, password resets, sign-in links) and marketing email (newsletters, product news) through one API. AltSend sends it through Amazon SES and tells you what happened to each email.
+AltSend is an email platform for people who build software. You send transactional email (receipts, password resets, sign-in links) and marketing email (newsletters, product news) through one API. AltSend sends it and tells you what happened to each email.
 
 ## Two promises
 
@@ -31,6 +31,9 @@ AltSend is built around two rules. Every part of the product keeps them.
   <Card title="API keys and scopes" href="/get-started/api-keys">
     How keys work, and how to give each one only what it needs.
   </Card>
+  <Card title="Glossary" href="/reference/glossary">
+    What the words in these docs mean.
+  </Card>
   <Card title="Errors" href="/reference/errors">
     The one error shape, and what to do about each code.
   </Card>
@@ -40,5 +43,5 @@ AltSend is built around two rules. Every part of the product keeps them.
 
 - The API takes JSON and answers with JSON. Field names are in `camelCase`.
 - Every request needs an API key in the `Authorization` header.
-- The API never waits for Amazon SES. It checks your request, saves it, queues it and answers. The email goes out a moment later.
+- The API answers before the email is sent. It checks your request, saves it, queues it and answers. The email goes out a moment later.
 - Times are in UTC.
