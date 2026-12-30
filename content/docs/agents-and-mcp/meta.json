@@ -1,4 +1,1 @@
-{
-  "title": "Agents and MCP",
-  "pages": ["how-agents-work", "agent-keys", "approval-modes", "kill-switch", "mcp-server"]
-}
+{ "title": "Agents and MCP", "pages": ["how-agents-work", "agent-keys", "limits"] }

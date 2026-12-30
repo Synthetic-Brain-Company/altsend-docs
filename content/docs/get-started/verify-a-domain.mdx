@@ -86,11 +86,23 @@ See [Send your first email](/get-started/send-your-first-email).
 
 ## Sender identities
 
-A sender identity is a from address on one of your domains plus the name people see in their inbox, such as "Example Team". You can list them with `GET /v1/senders` and read one with `GET /v1/senders/{id}`, and send with `senderId` in place of `from`.
+A sender identity is a from address on one of your domains plus the name people see in their inbox, such as "Example Team". Send with `senderId` in place of `from`, and every broadcast needs one.
 
-<Callout type="error" title="Not available yet">
-  The API has no route to make a sender identity yet. Until it does, send with a plain `from` address.
-</Callout>
+`POST /v1/senders` makes one. It needs `domains:write`.
+
+```json
+{ "domainId": "dom_...", "fromEmail": "hello@mail.example.com", "fromName": "Example Team" }
+```
+
+- The address must be on the domain you name. The domain does not have to be verified yet, so you can set up while DNS waits. Sending still needs a verified domain.
+- The name is 1 to 100 characters, with no `@`, `<` or `>`.
+- It is safe to repeat. The same address with another name gets `409 sender_exists`.
+
+To change the name, use `PATCH /v1/senders/{id}` with `{ "fromName": "New Name" }`. A rename waits while a broadcast of this sender has an open request to send, and gets `409 sender_in_use`, so a person who approved an email never sees a different name on it.
+
+`DELETE /v1/senders/{id}` removes a sender after a person approves, like removing a domain. A sender that any broadcast uses is kept, with `409 sender_in_use`.
+
+List senders with `GET /v1/senders` and read one with `GET /v1/senders/{id}`. Reading needs `domains:read`.
 
 ## List and read domains
 

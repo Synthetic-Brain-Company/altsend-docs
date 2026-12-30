@@ -68,6 +68,7 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 | Status | Code | Meaning |
 |---|---|---|
 | 401 | `invalid_key` | No key, a key in the wrong shape, an unknown key or a revoked key. All look the same. |
+| 401 | `key_expired` | The key was swapped for a new one, and its time to stop has passed |
 | 403 | `missing_scope` | The key does not have the scope this route needs |
 | 403 | `key_paused` | The key was paused. Only a person can resume it. |
 | 429 | `key_limit_reached` | The key used its daily limit of changes |
@@ -113,6 +114,14 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 | 404 | `event_not_found` | No such event in your account |
 | 404 | `key_not_found` | No such key in your account |
 
+### Senders
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_from_name` | The sender name is empty, too long or has a character that is not allowed |
+| 409 | `sender_exists` | The address is a sender already, with another name |
+| 409 | `sender_in_use` | A broadcast uses the sender, or has an open request to send |
+
 ### Making keys
 
 | Status | Code | Meaning |
@@ -121,6 +130,8 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 | 400 | `invalid_scopes` | No scope, an unknown scope, a scope the calling key lacks, or `keys:write` |
 | 400 | `invalid_approval_mode` | An unknown mode, or `pending_approval` asked for by a `blocked` key |
 | 400 | `invalid_key_limit` | A limit outside 1 to 1,000,000, above the calling key's own, or missing when the calling key has one |
+| 400 | `invalid_key_expiry` | The time for the old key to stop is not in the future |
+| 409 | `key_not_active` | The key to swap is revoked, expired or paused |
 
 ### Our side
 
@@ -129,4 +140,29 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 | 500 | `internal_error` | Something failed on AltSend's side |
 | 500 | `server_misconfigured` | A setting on AltSend's side is missing or wrong |
 
-Codes for contacts, lists, broadcasts and approvals are covered on the pages for those features.
+### Contacts, lists and suppressions
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_note` | A consent note is missing, too long, or sent without `subscribe: true` |
+| 400 | `invalid_import` | An import or block list is empty or too long |
+| 400 | `invalid_list` | The list name is empty, too long or has a character that is not allowed |
+| 400 | `invalid_list_members` | No contact IDs, or more than 1,000 |
+| 400 | `invalid_month`, `invalid_window` | A usage month or a stats time that is not allowed |
+| 404 | `contact_not_found`, `list_not_found`, `suppression_not_found`, `pause_not_found` | Not in your account |
+| 409 | `contact_has_history` | The contact has sent email or recorded consent, so it is kept |
+| 409 | `list_in_use` | A broadcast uses the list |
+| 409 | `list_name_taken` | Another list has that name |
+
+### Broadcasts and approvals
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_broadcast` | A name, subject or body that is not allowed |
+| 404 | `broadcast_not_found`, `approval_not_found`, `activity_not_found` | Not in your account |
+| 409 | `broadcast_not_draft` | The broadcast was discarded or is already sending |
+| 409 | `broadcast_not_sending` | Only a sending broadcast can be stopped |
+| 409 | `broadcast_no_recipients` | Nobody can get it |
+| 409 | `approval_already_decided` | The request was rejected, used or expired |
+
+Each feature page explains its codes in more detail.

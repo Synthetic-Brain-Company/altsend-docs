@@ -1,0 +1,89 @@
+---
+title: Activity log
+description: A record of every change made by a person, an agent, a key or AltSend itself, with who did it, what it touched and when.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+The activity log answers "who did this?" Every change in your account is written to it: an email queued, a contact added, a key made, a broadcast cancelled. It is how you check what an agent did while you were away.
+
+The log holds IDs and action names only. **It never holds an email address, a message body or a key.**
+
+## Read the log
+
+`GET /v1/activity` lists entries, newest first. It needs `activity:read`.
+
+<include lang="bash">../../../snippets/list-activity.curl.sh</include>
+
+```json
+{
+  "data": [
+    {
+      "id": "act_...",
+      "actorType": "key",
+      "actorId": "key_...",
+      "action": "broadcast.cancelled",
+      "targetType": "broadcast",
+      "targetId": "bct_...",
+      "createdAt": "2026-12-22T09:00:00.000Z"
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `actorType` | Who did it: `person`, `agent`, `key` or `system` |
+| `actorId` | The ID of that person, agent or key. `null` for the system. |
+| `action` | What happened, such as `api_key.created` |
+| `targetType`, `targetId` | What it happened to. `null` when there is no single target. |
+| `createdAt` | When, in UTC |
+
+Read one entry with `GET /v1/activity/{id}`.
+
+## Filter the log
+
+| Field | Shows only |
+|---|---|
+| `actorType` | Entries by one kind of actor |
+| `actorId` | Entries by one person, agent or key. Use the whole ID. |
+| `action` | One action, such as `message.queued` |
+| `targetType` | Entries about one kind of thing, such as `api_key` |
+| `targetId` | Entries about one thing, such as one email |
+| `since`, `until` | Entries in a time window, in UTC |
+
+You can use them together. Pages work as described in [Pagination](/concepts/pagination).
+
+## Common questions
+
+- **What did this agent do today?** Filter by `actorId` with the agent's key ID, and `since` with the start of the day.
+- **Who changed this broadcast?** Filter by `targetId` with the broadcast ID.
+- **Who made keys this week?** Filter by `action=api_key.created`.
+
+## Some actions you will see
+
+| Action | When |
+|---|---|
+| `message.queued` | An email was accepted for sending |
+| `api_key.created`, `api_key.revoked`, `api_key.expiry_set` | A key was made, revoked, or given a time to stop |
+| `address.suppressed` | An address was blocked by hand |
+| `list.created` | A list was made |
+| `broadcast.duplicated`, `broadcast.cancelled` | A broadcast was copied or stopped |
+| `approval.withdrawn.<kind>` | A key took back its request |
+
+<Callout title="The list of actions is not final">
+  Each part of AltSend adds its own actions. A full list will be on the reference pages before launch.
+</Callout>
+
+## What is not in the log
+
+- Reads. Looking at emails, stats, the log itself and the like is not written down.
+- Addresses, message words and secrets, ever.
+
+Who did what, on which ID, and when is enough to trace any change. To see an address, read the email or the contact with its ID.

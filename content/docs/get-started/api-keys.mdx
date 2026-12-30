@@ -132,3 +132,7 @@ From then on, every call with that key gets `403 key_paused`, reads included.
 `DELETE /v1/keys/{id}` revokes a key for good. The next call with it gets `401 invalid_key`. The key stays in the list with `revokedAt` set, so the activity log still points to a key you can find. Calling it again is safe: the answer has `"changed": false`.
 
 Pausing and revoking need `keys:write`. A key can pause or revoke itself and any other key in the account, and the daily limit never stops either one.
+
+## Swap a key for a new one
+
+`POST /v1/keys/{id}/rotate` makes a new key with the same name, scopes, mode and limit, and stops the old one, at once or at a time you give. After that time, the old key gets `401 key_expired`. See [Agent keys](/agents-and-mcp/agent-keys#swap-a-key-for-a-new-one).
