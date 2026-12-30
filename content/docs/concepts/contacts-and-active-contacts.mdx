@@ -32,7 +32,7 @@ Transactional email does not look at this status. A contact who unsubscribed sti
 
 | Field | Required | Meaning |
 |---|---|---|
-| `email` | Yes | The address. Saved trimmed and in lower case. |
+| `email` | Yes | The address. Spaces at both ends are removed, and it is saved in lower case. |
 | `subscribe` | No | `true` records that this person agreed to marketing email. Needs the `contacts:subscribe` scope and a `consentNote`. |
 | `consentNote` | With `subscribe: true` | How the person agreed, in 1 to 500 characters, such as "ticked the box on the sign-up page". Refused without `subscribe: true`. |
 

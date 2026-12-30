@@ -110,6 +110,6 @@ If your agent no longer needs an action, it can withdraw its request: `POST /v1/
 |---|---|---|
 | 409 | `approval_required` | The action needs an approval that is not there: still pending, rejected, used, or the key is in the `blocked` mode |
 | 404 | `approval_not_found` | No request with this ID in your account |
-| 409 | `approval_already_decided` | A person already decided the other way |
+| 409 | `approval_already_decided` | The request was already rejected, used or expired |
 
 A key whose approval mode is `blocked` can never ask. See [Agent keys](/agents-and-mcp/agent-keys).

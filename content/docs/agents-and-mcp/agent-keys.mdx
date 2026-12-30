@@ -32,7 +32,7 @@ The answer holds the secret, once:
 {
   "id": "key_...",
   "name": "Support agent",
-  "scopes": ["emails:read", "contacts:write"],
+  "scopes": ["emails:read", "contacts:read"],
   "last4": "z9Y8",
   "approvalMode": "pending_approval",
   "dailyWriteLimit": 200,
@@ -123,7 +123,7 @@ Swap keys on a schedule, or at once if a secret may have leaked. `POST /v1/keys/
 A key cannot swap a key that has `keys:write`, or a paused key. A person does that. An old key that is revoked, expired or paused gets `409 key_not_active`.
 
 <Callout title="If the answer is lost">
-  The new key exists, but nobody has its secret. Revoke it, then rotate again. If the call failed half way, both keys may work: check `GET /v1/keys` and revoke the one you do not need.
+  The new key exists, but nobody has its secret. Revoke it, then rotate again. If the call failed partway, both keys may work: check `GET /v1/keys` and revoke the one you do not need.
 </Callout>
 
 ## See your keys

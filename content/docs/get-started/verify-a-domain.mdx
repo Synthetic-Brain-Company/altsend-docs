@@ -86,7 +86,7 @@ See [Send your first email](/get-started/send-your-first-email).
 
 ## Sender identities
 
-A sender identity is a from address on one of your domains plus the name people see in their inbox, such as "Example Team". Send with `senderId` in place of `from`, and every broadcast needs one.
+A sender identity is a from address on one of your domains plus the name people see in their inbox, such as "Example Team". You can send with `senderId` in place of `from`. Every broadcast needs a sender identity.
 
 `POST /v1/senders` makes one. It needs `domains:write`.
 
@@ -98,7 +98,7 @@ A sender identity is a from address on one of your domains plus the name people 
 - The name is 1 to 100 characters, with no `@`, `<` or `>`.
 - It is safe to repeat. The same address with another name gets `409 sender_exists`.
 
-To change the name, use `PATCH /v1/senders/{id}` with `{ "fromName": "New Name" }`. A rename waits while a broadcast of this sender has an open request to send, and gets `409 sender_in_use`, so a person who approved an email never sees a different name on it.
+To change the name, use `PATCH /v1/senders/{id}` with `{ "fromName": "New Name" }`. You cannot rename a sender while a broadcast that uses it has an open request to send: the call gets `409 sender_in_use`. This way, an email that a person approved never goes out under a different name.
 
 `DELETE /v1/senders/{id}` removes a sender after a person approves, like removing a domain. A sender that any broadcast uses is kept, with `409 sender_in_use`.
 

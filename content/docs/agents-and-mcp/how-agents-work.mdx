@@ -21,7 +21,7 @@ An agent can draft a newsletter, import contacts, build lists and read every res
 | Way | What it is | Status |
 |---|---|---|
 | An API key | Your agent calls the API with its own key, like any program | Built |
-| The MCP server | AI tools such as Claude connect to AltSend as a tool | Planned |
+| The MCP server | AI tools such as Claude use AltSend through the Model Context Protocol (MCP) | Planned |
 | Built-in agents | Agents inside AltSend that help with everyday work | Planned |
 
 All three follow the same rules, so an agent can never do more than the API allows.
@@ -52,10 +52,10 @@ These actions go through one approval gate:
 | Action | Approval kind |
 |---|---|
 | Send a broadcast | `broadcast_send` |
-| Release a held send | `release_hold` |
+| Release a held send (planned) | `release_hold` |
 | Import more than 1,000 contacts | `contact_import` |
 | Delete data, such as a contact, a list or a sender | `delete_data` |
-| Merge data | `merge_data` |
+| Merge data (planned) | `merge_data` |
 | Remove a sending domain | `domain_change` |
 
 The agent asks, a person decides, and then the agent finishes the action. See [Approvals](/concepts/approvals).

@@ -39,9 +39,9 @@ A key can only do what its scopes allow. A request that needs a scope the key do
 | Scope | What it allows |
 |---|---|
 | `emails:send` | Send transactional email |
-| `emails:read` | Read emails and their events |
+| `emails:read` | Read emails, their events, streams and stats |
 | `domains:read` | Read sending domains, their DNS records and sender identities |
-| `domains:write` | Add, check and remove sending domains |
+| `domains:write` | Add, check and remove sending domains and sender identities |
 | `contacts:read` | Read contacts, their consent records and blocked addresses |
 | `contacts:write` | Add and import contacts, unsubscribe a contact, block an address |
 | `contacts:subscribe` | Record that people agreed to marketing email |
@@ -51,11 +51,11 @@ A key can only do what its scopes allow. A request that needs a scope the key do
 | `broadcasts:read` | Read broadcasts |
 | `broadcasts:write` | Draft broadcasts and ask for approval to send |
 | `broadcasts:send` | Send a broadcast that a person approved |
-| `approvals:read` | Read approval requests |
+| `approvals:read` | Read approval requests, and take back the key's own |
 | `activity:read` | Read the activity log |
 | `usage:read` | Read usage counts |
 | `keys:read` | Read API keys (never their secrets) |
-| `keys:write` | Make, pause and revoke API keys |
+| `keys:write` | Make, swap, pause and revoke API keys |
 
 A key that only sends email needs `emails:send`. Add `emails:read` if the same code also checks whether its emails arrived.
 
@@ -101,7 +101,7 @@ The answer is `201 Created`. It holds the new key's `secret`:
 
 ## Approval mode and the daily limit
 
-These two settings matter most for keys that AI agents use. They are covered in full with the agent pages. In short:
+These two settings matter most for keys that AI agents use. [Agent keys](/agents-and-mcp/agent-keys) covers them in full. In short:
 
 - **`approvalMode`:** some actions need a person to approve them, such as removing a sending domain. With `pending_approval`, the key's request waits for a person. With `blocked`, the key may not ask at all, and gets `409 approval_required`.
 - **`dailyWriteLimit`:** the most changes the key may make in one UTC day. After that, a change gets `429 key_limit_reached`. Reading is never limited. **Sending email is never counted or stopped**, so a limit can never hold a transactional email.
