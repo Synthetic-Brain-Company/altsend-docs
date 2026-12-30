@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 04: Hide suppliers, add the glossary (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-30
+**Scope:** Remove names of what AltSend runs on and other unneeded information. Add a page that defines the main words.
+**Done:** Supplier names and internal wording removed from pages and sample answers. Two failure codes left out of `concepts/events`; the pause reason for a sending block is described without its code. DNS sample values changed to example values. `reference/glossary` written from the app's `docs/GLOSSARY.md` and linked from the home page and `concepts/how-it-works`. 16 placeholder pages removed. Writing rule added to `docs/WRITING.md` and `CLAUDE.md`.
+**Contract:** none yet.
+**Decisions:** D-015 (do not name suppliers), D-016 (no placeholder pages), in `docs/DECISIONS.md`.
+**Checked:** `pnpm check` passed: check:api-refs 86 draft warnings, check:snippets 30 draft warnings, check:links 774 links in 25 pages, 3 lint warnings that were there before. The built site, `llms.txt`, `llms-full.txt` and the search index were searched for supplier names: none found.
+**Not done:** The app still shows the supplier's name in the failure codes `ses_rejected` and `ses_reject_event`, the pause reason `ses_block`, the DNS record values and sent email headers. That needs a change in the app repo. Once the codes are renamed, add them back to the pages.
+**Status:** Complete
+
+---
+
 ## Session 03: Add batches 2 and 3 (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-30

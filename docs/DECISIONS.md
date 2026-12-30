@@ -44,6 +44,12 @@ While the app does not make the contract bundle, `check:api-refs` and `check:sni
 ## D-014 The name is AltSend (29 Dec 2026, Mridu)
 One word, with a capital A and a capital S. Code and addresses use `altsend`.
 
+## D-015 Do not name what AltSend runs on (30 Dec 2026, Mridu)
+Pages, code examples and sample answers name no supplier or internal tool, and describe no internal parts or settings. Where the API itself returns a supplier's name (some failure codes, one pause reason, the DNS record values), the docs leave the name out until the app changes it.
+
+## D-016 No placeholder pages (30 Dec 2026)
+Pages that held only a title were removed, because readers could open them from search. `docs/SITE_PLAN.md` still lists what is planned. A page is added when it is written.
+
 ## Open
 - Workers Builds or GitHub Actions for deploys.
 - Preview links behind Cloudflare Access or open.

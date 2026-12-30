@@ -7,7 +7,7 @@ status: draft
 import { Callout } from 'fumadocs-ui/components/callout';
 
 <Callout type="warn" title="Draft">
-  This page describes the app as it is built today. It is not live yet.
+  This page describes AltSend as it works today. It is not live yet.
 </Callout>
 
 When you send an email, AltSend answers in a fraction of a second. The real sending happens a moment later, out of sight. This page explains the steps in between, so the statuses and errors you see make sense.
@@ -16,10 +16,10 @@ When you send an email, AltSend answers in a fraction of a second. The real send
 
 1. **You call the API.** For one transactional email, that is `POST /v1/emails`.
 2. **AltSend checks the request.** It checks your key and its scopes, the fields, the sending domain, and whether the address is blocked. If something is wrong, you get an error at once and nothing is saved.
-3. **AltSend saves the email** and answers `202 Accepted` with the email's ID. The status is `queued`. AltSend does not wait for Amazon SES before it answers.
+3. **AltSend saves the email** and answers `202 Accepted` with the email's ID. The status is `queued`. AltSend answers before the email is sent.
 4. **The email waits in a queue.** Transactional and marketing mail have separate queues, so a big newsletter never slows down a password reset.
-5. **A sender takes it from the queue** and hands it to Amazon SES. The status becomes `sent`.
-6. **SES reports back.** Amazon tells AltSend when the email was delivered, bounced, marked as spam, refused or delayed. Each report is saved as an event, and the email's status moves on: `delivered`, `bounced`, `complained` or `failed`.
+5. **AltSend sends it.** The status becomes `sent`.
+6. **News comes back.** AltSend learns when the email was delivered, bounced, marked as spam, refused or delayed. Each report is saved as an event, and the email's status moves on: `delivered`, `bounced`, `complained` or `failed`.
 
 You can read the status and the events at any time. See [Track an email](/concepts/events).
 
@@ -45,7 +45,7 @@ Every object has an ID that starts with a short prefix, so you can tell what it 
 | Prefix | What it is |
 |---|---|
 | `msg_` | An email (a message to one address) |
-| `evt_` | An event that SES reported about an email |
+| `evt_` | An event: news about one email, such as delivered or bounced |
 | `dom_` | A sending domain |
 | `snd_` | A sender identity: a from address and the name people see |
 | `key_` | An API key |
@@ -58,17 +58,9 @@ The rest of the ID is letters and digits. Treat an ID as a closed box: store it 
 ## What AltSend keeps
 
 - The email itself (subject, addresses, status, events) is kept, so you can read it back.
-- The body of the email (the text and HTML) is kept apart and is never given back by the API.
+- The body of the email (the text and HTML) is never given back by the API.
 - Reading data does not go into your account's activity log. Changes do, with who made them.
 
 ## Words used in these docs
 
-| Word | Meaning |
-|---|---|
-| Account | Your workspace. Everything belongs to one account. |
-| Stream | The path for one kind of mail: transactional or marketing. |
-| Sending domain | A domain you send from. It must be verified first. |
-| Sender identity | A from address on one of your domains, plus the name people see. |
-| Suppression | A block on one address after a bounce, a complaint or an unsubscribe. |
-| Hold | A send that waits for a person to release it. Never used for transactional mail. |
-| Approval request | A request for a person to approve one action, such as a broadcast send. |
+The [Glossary](/reference/glossary) explains each word, such as stream, suppression and approval request.

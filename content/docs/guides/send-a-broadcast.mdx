@@ -135,7 +135,7 @@ For counts over time, use `GET /v1/stats?broadcastId=bct_...`. See [Stats and us
 ```
 
 - Emails still waiting fail with `broadcast_cancelled`.
-- An email that was already being handed to Amazon SES finishes, so a few can still go out right after the call.
+- An email that was already on its way out finishes, so a few can still go out right after the call.
 - A cancelled broadcast cannot be sent again. Copy it instead.
 - Only a broadcast that is `sending` can be stopped. Anything else gets `409 broadcast_not_sending`.
 

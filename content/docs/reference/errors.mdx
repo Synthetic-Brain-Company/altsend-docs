@@ -7,7 +7,7 @@ status: draft
 import { Callout } from 'fumadocs-ui/components/callout';
 
 <Callout type="warn" title="Draft">
-  This page describes the API as it is built today. It is not live yet. Once the app publishes its contract file, the full table of codes on this page will be generated from it.
+  This page describes the API as it is built today. It is not live yet.
 </Callout>
 
 Every error from the API has the same shape. Your code can read one field, `code`, and decide what to do.
@@ -55,7 +55,7 @@ If you ask for something that belongs to another account, you get `404`, exactly
 ## Retrying
 
 - **`503 queue_unavailable`** after `POST /v1/emails`: the email was saved but not queued. Send the same request again with the **same** `Idempotency-Key`.
-- **`503 domain_service_unavailable`**: Amazon SES could not be reached. Nothing changed. Try again later.
+- **`503 domain_service_unavailable`**: The domain service could not be reached. Nothing changed. Try again later.
 - **`500 internal_error`** or **`server_misconfigured`**: retry a few times, waiting longer each time. If it keeps happening, report it with the time and the route you called.
 - **`429 key_limit_reached`**: the key made its most changes for this UTC day. Reads and sending email still work.
 
@@ -108,7 +108,7 @@ Do not retry `4xx` errors without changing the request. They will fail the same 
 |---|---|---|
 | 400 | `invalid_domain` | Not a domain, or a free mailbox domain |
 | 409 | `domain_taken` | Another account uses this domain |
-| 503 | `domain_service_unavailable` | Amazon SES could not be reached |
+| 503 | `domain_service_unavailable` | The domain service could not be reached |
 | 404 | `domain_not_found` | No such domain in your account |
 | 404 | `message_not_found` | No such email in your account |
 | 404 | `event_not_found` | No such event in your account |
