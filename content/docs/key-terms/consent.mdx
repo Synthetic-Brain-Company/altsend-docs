@@ -1,0 +1,44 @@
+---
+title: Consent
+description: "The record that a person agreed to marketing email: when, where it came from and your note."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+**Consent** is a person's yes to marketing email. AltSend sends marketing email only to contacts who gave it, and keeps a record as proof.
+
+## Consent records
+
+Each time a contact is subscribed, AltSend saves a consent record: when, where it came from, and your note. A record is never changed or removed.
+
+`GET /v1/contacts/{id}/consents` lists them, newest first. It needs `contacts:read`.
+
+```json
+{
+  "data": [
+    { "id": "cns_...", "source": "form", "note": "Ticked the box on the pricing page", "createdAt": "2026-12-22T09:00:00.000Z" }
+  ],
+  "nextCursor": null
+}
+```
+
+`source` is `api`, `form`, `import` or `dashboard`. You can filter by `source`, `since` and `until`.
+
+## What does not count as consent
+
+- Putting someone on a [list](/key-terms/list).
+- Sending them a receipt or another transactional email.
+
+<Callout type="error" title="No way back yet">
+  Once a contact unsubscribes, nothing in the API subscribes them again. A way to opt back in, with new proof and a person's approval, is planned but not built.
+</Callout>
+
+## Next
+
+- [Add a contact with consent](/marketing/add-a-contact)
+- [Handle unsubscribes](/marketing/unsubscribes)

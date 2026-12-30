@@ -1,0 +1,48 @@
+---
+title: Troubleshooting
+description: "Fixes for common problems: a domain that will not verify, 401 and 403 errors, missing email and paused streams."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Find your problem below.
+
+## My domain will not verify
+
+- DNS changes can take a while. Wait, then [check again](/setup/domain).
+- Some DNS hosts add your domain to the end of the name on their own. Then you have the domain twice.
+- All three records must be there, each of type `CNAME`.
+
+## I get 401
+
+`401 invalid_key` means no key, a key in the wrong shape, an unknown key or a revoked key. Check the `Authorization` header. `401 key_expired` means the key was swapped. Use the new one.
+
+## I get 403
+
+| Code | What to do |
+|---|---|
+| `missing_scope` | Use a key with the scope the route needs |
+| `key_paused` | Make a new key. A paused key cannot be resumed yet. |
+| `sender_domain_not_verified` | Finish the domain check |
+| `sender_domain_not_allowed` | Send from your own domain, not a free mailbox domain |
+
+## My email did not arrive
+
+1. [Read the email](/send/check-delivery) and look at its `status`.
+2. `failed`: see [the failure code](/send/failed-emails).
+3. `bounced`: the address refused it.
+4. `delivered` but not in the inbox: see [My emails go to spam](/deliverability/spam).
+
+## My stream is paused
+
+You get `409 stream_paused`. [See why](/measure/stream-pauses). Only a person can lift a pause, and that needs the dashboard, which is not built yet.
+
+## Next
+
+- [Errors](/reference/errors)
+- [FAQ](/help/faq)

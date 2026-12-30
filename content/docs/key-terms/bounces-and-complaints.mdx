@@ -1,0 +1,30 @@
+---
+title: Bounce and complaint
+description: A bounce is mail that could not be delivered. A complaint is mail that the reader marked as spam.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A **bounce** is an email that the receiving server refused. A **complaint** is an email that the reader marked as spam.
+
+## The kinds
+
+| Event | Meaning | Is the address blocked? |
+|---|---|---|
+| `hard_bounce` | The address does not work, for good | Yes, for all email |
+| `soft_bounce` | A short-lived problem, such as a full mailbox | No |
+| `complaint` | The person marked the email as spam | Yes, for all email |
+
+## Why they matter
+
+Many bounces or complaints make mailbox providers send your email to spam. AltSend [pauses a stream](/key-terms/auto-pause) when the numbers get too high.
+
+## Next
+
+- [Keep bounces and complaints low](/deliverability/bounces-and-complaints)
+- [Suppression](/key-terms/suppression)

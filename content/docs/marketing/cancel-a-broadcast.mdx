@@ -1,0 +1,34 @@
+---
+title: Cancel a broadcast
+description: Stop a broadcast that is sending, see what still goes out, and copy it to send again.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+You can stop a broadcast while it is sending. Stopping needs no approval.
+
+## Stop it
+
+`POST /v1/broadcasts/{id}/cancel` stops a broadcast that is sending. It needs `broadcasts:write` and no approval, because stopping is always safe.
+
+```json
+{ "id": "bct_...", "status": "cancelled", "changed": true, "cancelledEmails": 42 }
+```
+
+- Emails still waiting fail with `broadcast_cancelled`.
+- An email that was already on its way out finishes, so a few can still go out right after the call.
+- A cancelled broadcast cannot be sent again. Copy it instead.
+- Only a broadcast that is `sending` can be stopped. Anything else gets `409 broadcast_not_sending`.
+
+## Send it again
+
+`POST /v1/broadcasts/{id}/duplicate` copies any broadcast into a new draft, named with " (copy)" at the end. The copy is not approved: ask again before you send it.
+
+## Next
+
+- [Write and send a broadcast](/marketing/send-a-broadcast)

@@ -1,0 +1,52 @@
+---
+title: Usage
+description: See how many active contacts you emailed this month.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+`GET /v1/usage` counts the [active contacts](/key-terms/active-contact) you emailed in a month.
+
+## Read your usage
+
+AltSend's price is based on how many different addresses you email in a month, not on each email. These are your **active contacts**. Stored contacts that you do not email are free.
+
+`GET /v1/usage` needs `usage:read`.
+
+<include lang="bash">../../../snippets/get-usage.curl.sh</include>
+
+```json
+{
+  "month": "2026-12",
+  "since": "2026-12-01T00:00:00.000Z",
+  "until": "2027-01-01T00:00:00.000Z",
+  "activeContacts": { "total": 3, "byStream": { "transactional": 2, "marketing": 2 } },
+  "emails": { "total": 5, "byStream": { "transactional": 3, "marketing": 2 } },
+  "limit": 1000,
+  "remaining": 997,
+  "overLimit": false
+}
+```
+
+- `month` is a calendar month in UTC, like `2026-12`. Leave it out for this month. A bad month gets `400 invalid_month`.
+- An email counts in the month when it is sent. A queued email, and one that failed before it was sent, do not count.
+- Someone who got both kinds of email counts once in `total`, and once in each stream.
+- `limit` is your limit of active contacts, or `null`. `remaining` can go below 0.
+
+<Callout title="A limit never stops your email">
+  Going over the limit never holds, delays or blocks an email, and transactional email is never affected. It is only a number for you to watch.
+</Callout>
+
+<Callout type="error" title="Not available yet">
+  Plans and billing are not available yet. When they are, this will be the limit of your plan.
+</Callout>
+
+## Next
+
+- [Plans and billing](/account/plans-and-billing)
+- [Stats](/measure/stats)

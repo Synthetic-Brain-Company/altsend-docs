@@ -1,0 +1,49 @@
+---
+title: Approval
+description: "Agents prepare, people approve: which actions need a person's yes, and what each request status means."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Some actions reach many people or cannot be undone. Before AltSend runs one, a person approves it. The key asks, a person who is an owner or an admin decides, and then the key finishes the action.
+
+**No API key can approve, whatever its scopes.** No route approves or rejects a request. A person decides in the dashboard.
+
+## What needs approval
+
+| Kind | The action | How the key asks |
+|---|---|---|
+| `broadcast_send` | Send a broadcast | `POST /v1/broadcasts/{id}/request-send` |
+| `contact_import` | Import more than 1,000 contacts | `POST /v1/contacts/import` answers `202` |
+| `delete_data` | Delete a contact, a list or a sender | The `DELETE` call answers `202` |
+| `release_hold` | Release a held send | Planned |
+| `merge_data` | Merge data | Planned |
+| `domain_change` | Remove a sending domain | `DELETE /v1/domains/{id}` answers `202` |
+
+## What each status means
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `pending` | Nobody has decided yet | Wait, and read it again later |
+| `approved` | A person said yes | Finish the action. `usedAt` is set once it runs. |
+| `rejected` | A person said no | Stop. `decisionNote` may say why. |
+| `expired` | Nobody decided in time, or the action did not run in time after a yes | Ask again if you still need it |
+| `withdrawn` | The key that asked took it back | Ask again if you still need it |
+
+An approval runs one action, once. To do it again, ask again.
+
+## An approval covers exactly what was asked
+
+A person approves one exact thing, so a change needs a new approval:
+
+- **A broadcast:** the approval is for one revision. Edit the draft and the new revision needs a new approval.
+- **An import:** the approval is for that set of addresses and that list. One address more or less needs a new approval. The order of the rows and the case of the letters do not matter.
+
+## Next
+
+- [Follow and withdraw requests](/agents/approvals)

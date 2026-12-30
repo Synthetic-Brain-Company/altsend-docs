@@ -1,0 +1,27 @@
+---
+title: List
+description: A named group of contacts. A list holds no consent of its own.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A list is a name for a group of contacts, such as "Customers" or "Beta testers".
+
+## How it behaves
+
+- When a broadcast has a list, it goes only to the people on that list.
+- Without a list, it goes to every subscribed contact.
+- One contact can be on many lists.
+
+<Callout title="A list is not consent">
+  Putting someone on a list never subscribes them. A broadcast to a list still reaches only the people on it who are `subscribed` and not blocked.
+</Callout>
+
+## Next
+
+- [Group contacts with lists](/marketing/lists)

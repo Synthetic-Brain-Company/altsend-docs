@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 06: New structure in 12 sections (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-30
+**Scope:** Act on Mridu's file "AltSend docs structure" (research and a new structure).
+**Done:** 83 pages in 12 sections, plan in `docs/STRUCTURE.md`. Old text was moved and split into the new pages. 19 pages are "coming soon". Code tabs now remember the reader's language. Old page addresses (`/get-started`, `/guides`, `/concepts`, `/agents-and-mcp`) no longer exist, and there are no redirects.
+**Contract:** none yet in this repo.
+**Decisions:** D-017 and D-018 in docs/DECISIONS.md.
+**Checked:** `pnpm check` passed: check:api-refs 83 pages with 84 draft warnings, check:snippets 30 draft warnings, check:links 7892 links in 85 pages. Anchors checked by script, all found. Two pages viewed in a browser.
+**Not done:** An engineer should check the DNS, DMARC, warm-up, spam and Gmail/Yahoo pages. How SPF works for mail sent through AltSend is not confirmed. Test safely page needs facts. No build check yet that fails on a supplier name. App changes from the file (rename 3 codes, DNS record values) are not done.
+**Status:** Complete
+
+---
+
 ## Session 05: Proofread the draft pages (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-30

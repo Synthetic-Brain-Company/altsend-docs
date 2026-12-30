@@ -1,0 +1,26 @@
+---
+title: Activity log
+description: The record of who did what in your account, and when. It never holds an address, a message or a key.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+The activity log answers "who did this?" Every change in your account is written to it: an email queued, a contact added, a key made, a broadcast cancelled. It is how you check what an agent did while you were away.
+
+The log holds IDs and action names only. **It never holds an email address, a message body or a key.**
+
+## What is not in the log
+
+- Reads. Looking at emails, stats, the log itself and the like is not written down.
+- Addresses, message text and secrets, ever.
+
+Who did what, on which ID, and when is enough to trace any change. To see an address, read the email or the contact with its ID.
+
+## Next
+
+- [Read the activity log](/measure/activity-log)

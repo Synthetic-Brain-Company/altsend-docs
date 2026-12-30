@@ -1,0 +1,12 @@
+{
+  "title": "Send transactional email",
+  "pages": [
+    "send-an-email",
+    "retry",
+    "check-delivery",
+    "failed-emails",
+    "senders",
+    "more-sending",
+    "framework-guides"
+  ]
+}

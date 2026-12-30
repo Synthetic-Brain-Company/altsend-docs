@@ -1,0 +1,72 @@
+---
+title: "Quickstart: send your first email"
+description: Send one transactional email and check that it arrived. About five minutes once your domain is verified.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet, and the API's address is not set yet.
+</Callout>
+
+In this quickstart you send one email, such as a receipt, and check that it arrived. It takes about five minutes once your domain is verified.
+
+## What you need
+
+1. **An API key** with the `emails:send` and `emails:read` scopes. See [Create an API key](/setup/api-key).
+2. **A verified domain.** See [Add and verify your domain](/setup/domain).
+3. **The API's address.**
+
+<Callout type="error" title="Not available yet">
+  There is no sign-up yet, so there is no way to get your first key, and the API has no public address yet. Both will be added here once they exist.
+</Callout>
+
+## 1. Set your key and the address
+
+The examples read both from your environment:
+
+```bash
+export ALTSEND_API_URL="https://..."   # not set yet
+export ALTSEND_API_KEY="sk_..."
+```
+
+## 2. Send the email
+
+Put your own verified domain in the `from` address.
+
+<Tabs items={['curl', 'Node.js', 'Python', 'Go']} groupId="language" persist>
+  <Tab value="curl">
+    <include lang="bash">../../../snippets/send-email.curl.sh</include>
+  </Tab>
+  <Tab value="Node.js">
+    <include lang="js">../../../snippets/send-email.js</include>
+  </Tab>
+  <Tab value="Python">
+    <include lang="python">../../../snippets/send-email.py</include>
+  </Tab>
+  <Tab value="Go">
+    <include lang="go">../../../snippets/send-email.go</include>
+  </Tab>
+</Tabs>
+
+A good request gets `202 Accepted`:
+
+```json
+{ "id": "msg_...", "status": "queued", "duplicate": false }
+```
+
+`202` means the email is saved and waiting to go. Keep the `id`.
+
+## 3. Check that it arrived
+
+<include lang="bash">../../../snippets/get-email.curl.sh</include>
+
+It worked if `status` is `delivered`. `queued` or `sent` means it is still on its way, so read it again in a moment.
+
+## Next
+
+- [Send an email: every field](/send/send-an-email)
+- [Retry without sending twice](/send/retry)
+- [Go-live checklist](/setup/go-live-checklist)

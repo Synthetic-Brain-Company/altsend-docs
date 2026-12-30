@@ -1,0 +1,63 @@
+---
+title: Suppression
+description: An address AltSend will not email for your account, and why. Nothing removes it.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A suppression is an address that AltSend will not send to for your account. AltSend adds one by itself when an email bounces, when someone marks an email as spam, or when someone unsubscribes. You can add one by hand too.
+
+**Nothing removes a suppression.** No route takes an address off the list, and nothing adds it back on its own. This keeps your sending safe and your reputation clean.
+
+## Why an address is blocked
+
+| Reason | How it got there | What it blocks |
+|---|---|---|
+| `unsubscribe` | The person used the unsubscribe link | Marketing email only |
+| `bounce` | An email to it hard bounced: the address does not exist | All email |
+| `complaint` | The person marked an email as spam | All email |
+| `manual` | You blocked it with the API | All email |
+
+The `scope` field says what an entry blocks: `marketing` or `all`. A soft bounce, such as a full inbox, does not block an address.
+
+<Callout title="Unsubscribed people still get receipts">
+  An unsubscribe stops marketing email only. Password resets, receipts and other transactional email still reach the person.
+</Callout>
+
+## What happens when you send to a blocked address
+
+- **Transactional:** `POST /v1/emails` answers `422 recipient_suppressed`, and nothing is sent. An address blocked for marketing only is not refused here.
+- **Marketing:** a broadcast sends nothing to the address. Its results count the email as `failed`, with the code `recipient_suppressed`.
+
+## Read the list
+
+`GET /v1/suppressions` lists blocked addresses, newest first. It needs `contacts:read`.
+
+<include lang="bash">../../../snippets/list-suppressions.curl.sh</include>
+
+```json
+{
+  "data": [
+    {
+      "id": "sup_...",
+      "email": "person@example.org",
+      "reason": "unsubscribe",
+      "scope": "marketing",
+      "createdAt": "2026-12-22T09:00:00.000Z"
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+Filter with `reason`, `scope`, `since` and `until`. Read one entry with `GET /v1/suppressions/{id}`. There is no lookup by address, because an address in a web address ends up in the logs of every server on the way.
+
+## Next
+
+- [Handle unsubscribes](/marketing/unsubscribes)
+- [Bounce and complaint](/key-terms/bounces-and-complaints)

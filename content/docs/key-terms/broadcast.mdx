@@ -1,0 +1,32 @@
+---
+title: Broadcast
+description: One marketing email sent to many contacts, only after a person approves it.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A broadcast is one marketing email sent to many people, such as a newsletter. It goes only to contacts who agreed to marketing email and are not blocked. A person approves every send, whether you or an agent prepared it.
+
+## Draft and revision
+
+A broadcast starts as a draft. Each real change to it makes a new **revision**. An approval covers one revision, so a change after the approval needs a new one.
+
+## Broadcast status
+
+| Status | Meaning |
+|---|---|
+| `draft` | Written, not sent |
+| `discarded` | Thrown away |
+| `sending` | On its way. A broadcast held by a pause stays here. |
+| `sent` | No email of the broadcast is still waiting. It does not mean every email arrived. |
+| `cancelled` | Stopped by you |
+
+## Next
+
+- [Write and send a broadcast](/marketing/send-a-broadcast)
+- [Approval](/key-terms/approval)

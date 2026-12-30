@@ -1,0 +1,25 @@
+---
+title: API key and scope
+description: A key is a secret your code uses. Its scopes are the list of things it may do.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+An **API key** is a secret that lets a program use the API for one account. A **scope** is one thing the key may do, such as send email or read contacts.
+
+## How they behave
+
+- A key starts with `sk_`.
+- The secret is shown once, when the key is made.
+- A request that needs a scope the key does not have gets `403 missing_scope`, and nothing happens.
+- A key can be paused, revoked or swapped for a new one.
+
+## Next
+
+- [Create an API key](/setup/api-key)
+- [Every scope](/reference/scopes)

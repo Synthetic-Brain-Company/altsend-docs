@@ -50,6 +50,12 @@ Pages, code examples and sample answers name no supplier or internal tool, and d
 ## D-016 No placeholder pages (30 Dec 2026)
 Pages that held only a title were removed, because readers could open them from search. `docs/SITE_PLAN.md` still lists what is planned. A page is added when it is written.
 
+## D-017 New structure in 12 sections (30 Dec 2026, Mridu)
+The docs follow `docs/STRUCTURE.md`: sections named after tasks, and one short page for each key term plus an A to Z glossary.
+
+## D-018 Show "coming soon" pages (30 Dec 2026, Mridu)
+A planned page with no facts yet is shown and marked "Coming soon". It says what it will cover and claims nothing. This replaces D-016. One exception: "Test safely before going live" stays off the site until an engineer confirms which test addresses work.
+
 ## Open
 - Workers Builds or GitHub Actions for deploys.
 - Preview links behind Cloudflare Access or open.

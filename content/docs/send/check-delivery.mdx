@@ -1,0 +1,69 @@
+---
+title: Check whether an email arrived
+description: Read one email's status and events by its ID, or search events across all your emails.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Read the email by its ID. This needs the `emails:read` scope.
+
+## Read one email
+
+<include lang="bash">../../../snippets/get-email.curl.sh</include>
+
+```json
+{
+  "id": "msg_...",
+  "stream": "transactional",
+  "status": "delivered",
+  "from": "hello@mail.example.com",
+  "fromName": null,
+  "to": "customer@example.com",
+  "subject": "Your receipt",
+  "createdAt": "2026-12-22T09:00:00.000Z",
+  "sentAt": "2026-12-22T09:00:05.000Z",
+  "failureCode": null,
+  "events": [{ "type": "delivered", "occurredAt": "2026-12-22T09:00:09.000Z" }]
+}
+```
+
+- `sentAt` is `null` until the email is sent.
+- `fromName` is `null` when the email was sent from a plain address.
+- `failureCode` is `null` unless something went wrong.
+- The answer never includes the body of the email.
+- It holds up to 100 events, oldest first.
+
+An email of another account, and an ID that does not exist, both get `404 message_not_found`.
+
+It arrived if `status` is `delivered`. For the other values, see [Email and its status](/key-terms/email-status).
+
+## Search events
+
+`GET /v1/events` lists events across all your emails, newest first:
+
+<include lang="bash">../../../snippets/list-bounces.curl.sh</include>
+
+| Filter | Meaning |
+|---|---|
+| `type` | One [event type](/key-terms/email-status) |
+| `messageId` | Events of one email (`msg_...`) |
+| `contactId` | Events of emails to one contact |
+| `domainId` | Events of emails from one domain |
+| `broadcastId` | Events of the emails of one broadcast |
+| `stream` | `transactional` or `marketing` |
+| `since`, `until` | When the event happened |
+
+An event holds no address and no message text. To see who an email went to, read the email.
+
+`GET /v1/events/{id}` reads one event by its ID.
+
+These lists come one page at a time. See [Lists, pages and filters](/reference/pagination).
+
+## Next
+
+- [Find emails that failed](/send/failed-emails)

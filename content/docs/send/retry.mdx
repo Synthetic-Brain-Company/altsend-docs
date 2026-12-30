@@ -1,0 +1,45 @@
+---
+title: Retry without sending twice
+description: Use the Idempotency-Key header to retry after a timeout or a 503 without sending a second copy.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Add an `Idempotency-Key` header to every send. Then you can retry after a timeout or an error and still send one email.
+
+## Add the header
+
+Use a value that is unique to this one email, such as your order ID:
+
+```http
+Idempotency-Key: order-1042-receipt
+```
+
+## How it behaves
+
+- If AltSend has already seen this key in your account, it saves nothing new. It answers with the first email's `id` and `"duplicate": true`.
+- The key is 1 to 255 visible characters, with no spaces.
+- The key alone decides. A retry with the same key and a different body still gets the first email back, so use a new key for each new email.
+
+<Callout type="warn" title="503 queue_unavailable">
+  If you get `503 queue_unavailable`, the email was saved but not queued. Send the same request again **with the same Idempotency-Key**. Without the key, you could send a second copy.
+</Callout>
+
+## When to retry
+
+| What you got | Retry? |
+|---|---|
+| No answer (a timeout) | Yes, with the same key |
+| `503 queue_unavailable` | Yes, with the same key |
+| `500` | Yes, waiting longer each time, with the same key |
+| Any `4xx` | No. Change the request first. |
+
+## Next
+
+- [Safe retries](/key-terms/safe-retries)
+- [Errors](/reference/errors)

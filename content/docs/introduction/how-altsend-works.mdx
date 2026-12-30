@@ -1,0 +1,41 @@
+---
+title: How AltSend works
+description: "The life of one email: you send it, AltSend checks it, delivers it and tells you what happened."
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes AltSend as it works today. It is not live yet.
+</Callout>
+
+When you send an email, AltSend answers first and sends the email a moment later. This page shows the four steps, so the statuses and errors you see make sense.
+
+## The life of one email
+
+1. **You send.** For one transactional email, you call `POST /v1/emails`.
+2. **AltSend checks.** It checks your key, the fields, the sending domain and whether the address is blocked. If something is wrong, you get an error at once and nothing is saved.
+3. **AltSend delivers.** It saves the email and answers `202 Accepted` with the email's ID. The status is `queued`. Then it sends the email, and the status becomes `sent`.
+4. **AltSend reports back.** It learns when the email was delivered, bounced, marked as spam, refused or delayed. Each report is saved as an [event](/key-terms/email-status).
+
+## Two kinds of email
+
+Every email is transactional or marketing. The two are kept apart, so a big newsletter never slows down a password reset. See [Transactional and marketing email](/key-terms/streams).
+
+## Your account and your keys
+
+- Everything you make lives in one **account**: domains, senders, contacts, emails, keys.
+- An **API key** belongs to one account. The account always comes from the key, so a request can never name or reach another account.
+- If you ask for something that belongs to another account, the answer is `404`, the same as for something that does not exist. AltSend never confirms that another account's data exists.
+
+## What AltSend keeps
+
+- The email itself (subject, addresses, status, events) is kept, so you can read it back.
+- The text and HTML of a sent email are never given back by the API. A broadcast is different: you can read back what you wrote in it.
+- Reading data does not go into your account's activity log. Changes do, with who made them.
+
+## Next
+
+- [Quickstart](/setup/quickstart)
+- [Email and its status](/key-terms/email-status)

@@ -1,0 +1,31 @@
+---
+title: Security
+description: Keep your API keys safe, and know what to do if one leaks.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Your API keys are the way into your account. Keep them safe.
+
+## Keep keys safe
+
+- Keep keys on your server. Never put one in a web page, a mobile app or a public repo.
+- Use one key for each app and each agent, with only the scopes it needs.
+- Save the secret in a secret store. AltSend saves only a hash of it and cannot show it again.
+- [Swap keys](/setup/api-key#swap-a-key-for-a-new-one) from time to time.
+
+## If a key leaks
+
+1. [Pause or revoke it](/setup/api-key#pause-a-key-at-once) at once.
+2. Make a new key and put it in your app.
+3. Read the [activity log](/measure/activity-log) with the old key's ID as `actorId`, to see what it did.
+
+## Next
+
+- [Create an API key](/setup/api-key)
+- [Stop an agent at once](/agents/stop-an-agent)

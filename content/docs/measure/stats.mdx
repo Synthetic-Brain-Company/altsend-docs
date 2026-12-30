@@ -1,0 +1,61 @@
+---
+title: Stats
+description: Count delivered, bounced and complained email in a time you choose, by stream, domain or contact.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+`GET /v1/stats` counts your emails and their events in a time you choose.
+
+## Read your stats
+
+`GET /v1/stats` needs `emails:read`. Both `since` and `until` are required, so an answer never depends on the day you ask.
+
+<include lang="bash">../../../snippets/get-stats.curl.sh</include>
+
+```json
+{
+  "since": "2026-12-10T00:00:00.000Z",
+  "until": "2026-12-20T00:00:00.000Z",
+  "emails": {
+    "total": 7,
+    "byStatus": { "queued": 1, "sent": 1, "delivered": 2, "bounced": 1, "complained": 1, "failed": 1 }
+  },
+  "events": {
+    "total": 7,
+    "byType": { "delivered": 2, "hard_bounce": 1, "soft_bounce": 1, "complaint": 1, "reject": 1, "delivery_delay": 1 }
+  }
+}
+```
+
+- `emails` counts the emails AltSend accepted in the time. `byStatus` says where each one stands **now**.
+- `events` counts what happened in the time, by when it happened.
+- The two counts are separate on purpose: an email sent near the end of the time can bounce after it.
+- Every status and every event type is always there, with `0` when there is none.
+
+### Narrow it down
+
+| Field | Counts only |
+|---|---|
+| `stream` | `transactional` or `marketing` email |
+| `domainId` | Email sent from one domain, by its ID such as `dom_...` |
+| `contactId` | Email sent to one contact, by its ID such as `ctc_...` |
+| `broadcastId` | Email of one broadcast, by its ID such as `bct_...` |
+
+You can use them together. An ID from another account gives zeros, not an error.
+
+The time can be up to 92 days long. A longer time, or a `since` that is not before `until`, gets `400 invalid_window`. Times are in UTC, like `2026-12-10T00:00:00Z`.
+
+<Callout title="Work out your rates">
+  Your bounce rate is `hard_bounce` divided by the emails sent. Your complaint rate is `complaint` divided by the emails sent. Use `stream` to see each stream on its own, the way [Auto-pause](/key-terms/auto-pause) judges it.
+</Callout>
+
+## Next
+
+- [Usage](/measure/usage)
+- [Keep bounces and complaints low](/deliverability/bounces-and-complaints)

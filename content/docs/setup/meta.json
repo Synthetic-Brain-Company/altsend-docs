@@ -1,0 +1,11 @@
+{
+  "title": "Setup",
+  "pages": [
+    "quickstart",
+    "account-and-team",
+    "domain",
+    "api-key",
+    "choose-how-to-send",
+    "go-live-checklist"
+  ]
+}

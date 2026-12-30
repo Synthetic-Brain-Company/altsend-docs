@@ -1,1 +1,13 @@
-{ "title": "Reference", "pages": ["glossary", "errors"] }
+{
+  "title": "API reference",
+  "pages": [
+    "introduction",
+    "errors",
+    "pagination",
+    "limits",
+    "scopes",
+    "endpoints",
+    "mcp-tools",
+    "sdks"
+  ]
+}

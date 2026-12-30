@@ -1,0 +1,84 @@
+---
+title: How agents work in AltSend
+description: AI agents can do real work in AltSend, but a person approves anything that reaches many people or cannot be undone.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet. The MCP server and the built-in agents are planned and not built.
+</Callout>
+
+AltSend is built for a time when AI agents write code, answer support tickets and plan campaigns. An agent can use AltSend the same way your app does: through the API, with a key. One rule sits under everything:
+
+**Agents prepare, people approve.**
+
+An agent can draft a newsletter, import contacts, build lists and read every result. It cannot send a newsletter, release held email, import a big list, delete data or remove a sending domain until a person says yes.
+
+## Three ways an agent connects
+
+| Way | What it is | Status |
+|---|---|---|
+| An API key | Your agent calls the API with its own key, like any program | Built |
+| The MCP server | AI tools such as Claude use AltSend through the Model Context Protocol (MCP) | Planned |
+| Built-in agents | Agents inside AltSend that help with everyday work | Planned |
+
+All three follow the same rules, so an agent can never do more than the API allows.
+
+<Callout title="Give every agent its own key">
+  Do not share your app's key with an agent. A separate key lets you limit what the agent can do, see its actions on their own, and switch it off without touching your app. See [Agent keys](/agents/agent-keys).
+</Callout>
+
+## What an agent can do on its own
+
+With the right scopes, an agent can do these without a person:
+
+- Send transactional email, one email to one person.
+- Add contacts and record their consent.
+- Import up to 1,000 contacts at a time.
+- Make lists and put contacts on them.
+- Write, change, copy and preview broadcast drafts.
+- Block addresses, and unsubscribe contacts.
+- Read emails, events, stats, usage, approvals and the activity log.
+- Stop a broadcast that is sending, and pause or revoke a key.
+
+Stopping things never needs approval. It is always the safe direction.
+
+## What needs a person
+
+These actions go through one approval gate:
+
+| Action | Approval kind |
+|---|---|
+| Send a broadcast | `broadcast_send` |
+| Release a held send (planned) | `release_hold` |
+| Import more than 1,000 contacts | `contact_import` |
+| Delete data, such as a contact, a list or a sender | `delete_data` |
+| Merge data (planned) | `merge_data` |
+| Remove a sending domain | `domain_change` |
+
+The agent asks, a person decides, and then the agent finishes the action. See [Approval](/key-terms/approval).
+
+## How it looks in practice
+
+Here is an agent sending the monthly newsletter:
+
+1. It writes the draft with `POST /v1/broadcasts` and checks it with the preview.
+2. It asks for approval with `POST /v1/broadcasts/{id}/request-send`.
+3. A person reads the summary in the dashboard and approves it.
+4. The agent sees the approval and calls `POST /v1/broadcasts/{id}/send`.
+5. It reads the results and reports back.
+
+The full steps are in [Write and send a broadcast](/marketing/send-a-broadcast).
+
+## You can always see what happened
+
+Every change by a person, an agent or a key is written to the activity log, with who did it and when. See [Activity log](/key-terms/activity-log).
+
+To learn the hard limits, see [What agents cannot do](/agents/limits).
+
+## Next
+
+- [Give an agent its own key](/agents/agent-keys)
+- [What agents can never do](/agents/limits)

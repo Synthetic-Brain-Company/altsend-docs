@@ -1,0 +1,54 @@
+---
+title: Find emails that failed, and why
+description: Filter your emails by status and failure code, and know what to do about each one.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+List your emails with a filter, then act on the `failureCode` of each one. This needs the `emails:read` scope.
+
+## 1. List the failed emails
+
+<include lang="bash">../../../snippets/list-failed-emails.curl.sh</include>
+
+| Filter | Meaning |
+|---|---|
+| `status` | One [status](/key-terms/email-status) |
+| `stream` | `transactional` or `marketing` |
+| `failureCode` | One failure code, matched exactly |
+| `contactId` | Emails to one contact (`ctc_...`) |
+| `domainId` | Emails from one domain (`dom_...`) |
+| `broadcastId` | Emails of one broadcast (`bct_...`) |
+| `since`, `until` | When the email was made |
+
+Each item has the same fields as one email read alone, without the events.
+
+## 2. Act on the failure code
+
+| Code | Meaning | What to do |
+|---|---|---|
+| `recipient_suppressed` | The address was blocked before the email went out | Do not send to it again |
+| `sender_domain_not_verified` | The sending domain stopped being verified, or was removed | [Check the domain](/setup/domain), then send a new email |
+| `recipient_not_subscribed` | A broadcast email to a person who is not subscribed | Nothing. Email only people who agreed. |
+| `broadcast_cancelled` | The broadcast was stopped before the email went out | Nothing. You stopped it. |
+| `outcome_unknown` | A send was started and never finished, so AltSend cannot tell if it went out | Decide if a second copy would do harm before you send again |
+
+This list is not complete yet.
+
+A paused stream does not make a waiting email fail. The email is held, and it goes out after a person lifts the pause. See [Auto-pause](/key-terms/auto-pause).
+
+## Read many pages
+
+<include lang="js">../../../snippets/list-all-emails.js</include>
+
+Also see [bounced and complained emails](/key-terms/bounces-and-complaints), which have their own statuses.
+
+## Next
+
+- [Check whether an email arrived](/send/check-delivery)
+- [Troubleshooting](/help/troubleshooting)

@@ -1,0 +1,123 @@
+---
+title: Add and verify your domain
+description: Add your sending domain, put three DNS records at your DNS host, and check that they work.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+You can only send from a domain you have verified. Verifying proves that you control the domain, and it lets inbox providers check that your email really comes from you. It takes three DNS records and one check. To learn what the records do, see [DNS records in plain words](/deliverability/dns-records).
+
+## Before you start
+
+- A key with the `domains:write` scope (to add and check) and `domains:read` (to read).
+- Access to the DNS settings of your domain, at the company where you manage it.
+- A domain or subdomain of your own. Free mailbox domains such as `gmail.com` are refused.
+
+<Callout title="Use a subdomain">
+  Many teams send from a subdomain such as `mail.example.com`, so mail from AltSend is kept apart from the mail of the main domain.
+</Callout>
+
+## 1. Add the domain
+
+<include lang="bash">../../../snippets/add-domain.curl.sh</include>
+
+The answer is `201 Created`. The domain starts as `pending`, and the answer lists the DNS records to add:
+
+```json
+{
+  "id": "dom_...",
+  "name": "mail.example.com",
+  "status": "pending",
+  "createdAt": "2026-12-22T09:00:00.000Z",
+  "created": true,
+  "dnsRecords": [
+    { "type": "CNAME", "name": "abc123._domainkey.mail.example.com", "value": "abc123.dkim.example.net" },
+    { "type": "CNAME", "name": "def456._domainkey.mail.example.com", "value": "def456.dkim.example.net" },
+    { "type": "CNAME", "name": "ghi789._domainkey.mail.example.com", "value": "ghi789.dkim.example.net" }
+  ]
+}
+```
+
+- The name is saved in lower case.
+- Adding a domain your account already has is safe. The answer is `200 OK` with `"created": false`, and nothing changes.
+- If another account already uses the domain, you get `409 domain_taken`.
+
+## 2. Add the three DNS records
+
+At your DNS host, add each record exactly as given: type `CNAME`, the `name`, and the `value`. These are DKIM records. They let inbox providers check that your email is signed for your domain. The values above are examples: use the ones in your own answer.
+
+Lost the records? Read them again at any time:
+
+<include lang="bash">../../../snippets/dns-records.curl.sh</include>
+
+<Callout type="warn">
+  Some DNS hosts add your domain to the end of the name on their own. If yours does, type only the part before your domain, or you end up with the domain twice.
+</Callout>
+
+## 3. Check the domain
+
+DNS changes can take a while to reach everyone. When the records are in, ask AltSend to check:
+
+<include lang="bash">../../../snippets/verify-domain.curl.sh</include>
+
+The answer shows the domain's status and `"changed": true` if it moved. You can call it again and again.
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `pending` | The records have not been seen yet | Wait, then check again |
+| `verified` | All three records pass. The domain can send. | Send your first email |
+| `failed` | The check failed | Fix the records, then check again |
+| `removed` | You removed the domain. It never sends again. | Add it again to start over |
+
+<Callout type="warn">
+  A `verified` domain can go back to `pending` if its records stop working, for example after someone deletes them. It stops sending until it passes again.
+</Callout>
+
+## 4. Send from the domain
+
+Once the domain is `verified`, send with a `from` address on that exact domain. If you verified `mail.example.com`, send from an address such as `hello@mail.example.com`. An address on `example.com` or another subdomain needs its own verified domain.
+
+To show a name next to the address, see [Send from different addresses](/send/senders).
+
+## List and read domains
+
+- `GET /v1/domains` lists your domains, newest first. Add `status=verified` to see only those that can send.
+- `GET /v1/domains/{id}` reads one.
+
+Both need `domains:read`.
+
+## Remove a domain
+
+`DELETE /v1/domains/{id}` removes a domain, but only after a person approves it.
+
+1. The first call saves an approval request and answers `202 Accepted`. The domain keeps sending.
+2. An owner or an admin of the account approves the request.
+3. You call `DELETE` again. The domain is removed and the answer is `200 OK`.
+
+A removed domain never sends again. Emails queued before the removal fail with `sender_domain_not_verified`.
+
+<Callout type="error" title="Not available yet">
+  A person approves requests in the dashboard, which is not built yet. Until then, a domain cannot be removed.
+</Callout>
+
+## Errors you may see
+
+| Status | Code | When |
+|---|---|---|
+| 400 | `invalid_domain` | The name is not a domain, or it is a free mailbox domain |
+| 409 | `domain_taken` | Another account already uses this domain |
+| 404 | `domain_not_found` | No such domain in your account |
+| 503 | `domain_service_unavailable` | The domain service could not be reached. Nothing changed. Try again later. |
+
+See [Errors](/reference/errors) for the rest.
+
+## Next
+
+- [Create an API key](/setup/api-key)
+- [Quickstart](/setup/quickstart)
+- [Set up DMARC](/deliverability/dmarc)
