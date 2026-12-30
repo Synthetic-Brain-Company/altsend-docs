@@ -1,6 +1,134 @@
 ---
-title: "API keys"
-description: "Make and look after API keys."
+title: API keys and scopes
+description: How to send your API key, what each scope allows, and how to make, pause and revoke keys.
+status: draft
 ---
 
-This page is not written yet.
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Every API request needs a key. A key belongs to one account and carries a list of scopes. A scope is one thing the key may do, such as send email or read contacts. Give each key only the scopes it needs.
+
+## Get your first key
+
+<Callout type="error" title="Not available yet">
+  There is no sign-up or dashboard yet, so there is no way to get your first key. This section will say how once sign-up is built. Until then, the steps below assume you already have a key.
+</Callout>
+
+{/* GAP: first key. Fill in when sign-up and the dashboard exist. Do not describe a way that the app does not have. */}
+
+## Send the key with every request
+
+Put the key in the `Authorization` header, after the word `Bearer` and one space:
+
+```http
+Authorization: Bearer sk_...
+```
+
+- A key starts with `sk_`, followed by 43 letters, digits, `-` or `_`.
+- No key, a key in the wrong shape, an unknown key and a revoked key all get the same answer: `401 invalid_key`. AltSend does not say which one it was.
+- Keep keys on your server. Never put a key in a web page, a mobile app or a public repo.
+
+## Scopes
+
+A key can only do what its scopes allow. A request that needs a scope the key does not have gets `403 missing_scope`, and nothing happens.
+
+| Scope | What it allows |
+|---|---|
+| `emails:send` | Send transactional email |
+| `emails:read` | Read emails and their events |
+| `domains:read` | Read sending domains, their DNS records and sender identities |
+| `domains:write` | Add, check and remove sending domains |
+| `contacts:read` | Read contacts, their consent records and blocked addresses |
+| `contacts:write` | Add and import contacts, unsubscribe a contact, block an address |
+| `contacts:subscribe` | Record that people agreed to marketing email |
+| `contacts:delete` | Ask to delete a contact (a person approves first) |
+| `lists:read` | Read lists |
+| `lists:write` | Make and change lists |
+| `broadcasts:read` | Read broadcasts |
+| `broadcasts:write` | Draft broadcasts and ask for approval to send |
+| `broadcasts:send` | Send a broadcast that a person approved |
+| `approvals:read` | Read approval requests |
+| `activity:read` | Read the activity log |
+| `usage:read` | Read usage counts |
+| `keys:read` | Read API keys (never their secrets) |
+| `keys:write` | Make, pause and revoke API keys |
+
+A key that only sends email needs `emails:send`. Add `emails:read` if the same code also checks whether its emails arrived.
+
+## Make a key
+
+`POST /v1/keys` makes a new key. The calling key needs the `keys:write` scope.
+
+<include lang="bash">../../../snippets/create-key.curl.sh</include>
+
+| Field | Required | Meaning |
+|---|---|---|
+| `name` | Yes | A name you will recognize later, 1 to 100 characters |
+| `scopes` | Yes | At least one scope from the table above |
+| `approvalMode` | No | `pending_approval` (the default) or `blocked`. See below. |
+| `dailyWriteLimit` | No | The most changes the key may make in one UTC day, from 1 to 1,000,000, or `null` for no limit |
+
+The answer is `201 Created`. It holds the new key's `secret`:
+
+```json
+{
+  "id": "key_...",
+  "name": "Order emails",
+  "scopes": ["emails:send", "emails:read"],
+  "last4": "z9Y8",
+  "approvalMode": "pending_approval",
+  "dailyWriteLimit": null,
+  "secret": "sk_..."
+}
+```
+
+<Callout type="warn">
+  The secret is shown **once**. AltSend saves only a hash of it and cannot show it again. Save it at once, in a secret store.
+</Callout>
+
+**Do not retry this call blindly.** It does not read an `Idempotency-Key`, because a secret cannot be saved to give again. If you lose the answer, list your keys and revoke the one you did not get.
+
+### A key can only make a weaker key
+
+- It can give only scopes it has itself.
+- It can never give `keys:write`. Only a person can make a key that makes keys.
+- A key with `approvalMode` set to `blocked` can only make `blocked` keys.
+- A key with a daily limit can only make keys with the same limit or a lower one, and it must set one.
+
+## Approval mode and the daily limit
+
+These two settings matter most for keys that AI agents use. They are covered in full with the agent pages. In short:
+
+- **`approvalMode`:** some actions need a person to approve them, such as removing a sending domain. With `pending_approval`, the key's request waits for a person. With `blocked`, the key may not ask at all, and gets `409 approval_required`.
+- **`dailyWriteLimit`:** the most changes the key may make in one UTC day. After that, a change gets `429 key_limit_reached`. Reading is never limited. **Sending email is never counted or stopped**, so a limit can never hold a transactional email.
+
+Only a person can change a key's limit or mode after it is made.
+
+## List and read keys
+
+- `GET /v1/keys` lists your keys, newest first. Add `status=active` or `status=revoked` to narrow it.
+- `GET /v1/keys/{id}` reads one key.
+
+Both need `keys:read`. They show the name, scopes, `last4` (the last 4 characters of the secret), and when the key was made, paused or revoked. They never show a secret.
+
+## Pause a key at once
+
+If a key may have leaked, or an agent using it is doing something wrong, pause it:
+
+<include lang="bash">../../../snippets/pause-key.curl.sh</include>
+
+From then on, every call with that key gets `403 key_paused`, reads included.
+
+<Callout type="error" title="No way to resume yet">
+  There is no API route to resume a paused key. Only an owner or an admin can resume it, from the dashboard, and the dashboard is not built yet. If the key must stay off for good, revoke it instead.
+</Callout>
+
+## Revoke a key
+
+`DELETE /v1/keys/{id}` revokes a key for good. The next call with it gets `401 invalid_key`. The key stays in the list with `revokedAt` set, so the activity log still points to a key you can find. Calling it again is safe: the answer has `"changed": false`.
+
+Pausing and revoking need `keys:write`. A key can pause or revoke itself and any other key in the account, and the daily limit never stops either one.

@@ -1,10 +1,10 @@
 # altsend-docs
 
-The docs site for Alt Send, in its own repo (separate from the app repo `altsend`), served at `docs.<domain>` (the domain is not fixed yet).
+The docs site for AltSend, in its own repo (separate from the app repo `altsend`), served at `docs.<domain>` (the domain is not fixed yet).
 
 Built with [Fumadocs](https://fumadocs.dev) on Next.js, exported as a static site, and hosted on Cloudflare Workers (static assets). No server runs for the docs.
 
-**Status: Proposed.** The site builds and the checks pass. Pages hold only a title and a short description until the content plan is done. Not deployed yet: see `docs/DEPLOYMENT.md`.
+**Status: Proposed.** The site builds and the checks pass. The first pages are written and marked `draft`, because AltSend is not live yet. The other pages hold only a title and a short description. Drafts are public and each one says it is a draft (D-012 in `docs/DECISIONS.md`).
 
 ## The one rule
 

@@ -1,10 +1,10 @@
-# Alt Send docs site: setup plan
+# AltSend docs site: setup plan
 
 29 Dec 2026 · Mridu
 
 ## In short
 
-The Alt Send docs site will use **Fumadocs**, built as a **static site** and hosted on **Cloudflare** at `docs.<domain>`. The site is plain files, so no server runs and there is nothing to attack or pay for as traffic grows.
+The AltSend docs site will use **Fumadocs**, built as a **static site** and hosted on **Cloudflare** at `docs.<domain>`. The site is plain files, so no server runs and there is nothing to attack or pay for as traffic grows.
 
 The most important part is how the docs stay true. **The app repo is the source of truth.** It will publish a small "contract bundle" made from its own code: the API routes, fields, error codes, scopes, MCP tools and limits. The docs repo copies that bundle and builds the API pages from it. Checks in both repos fail when the docs and the app disagree. Nobody types an API fact by hand.
 
@@ -65,7 +65,7 @@ Only the skeleton for now. The pages get written after the content plan from the
 
 ## Look
 
-The theme maps the Alt Send design system onto Fumadocs' color settings, so the docs match the app and marketing site.
+The theme maps the AltSend design system onto Fumadocs' color settings, so the docs match the app and marketing site.
 
 - Airmail blue (`brand`) for links, the main button and focus rings. Cool slate greys for everything else.
 - Instrument Sans for text, JetBrains Mono for code. Fonts are bundled at build, so readers' browsers never call Google.

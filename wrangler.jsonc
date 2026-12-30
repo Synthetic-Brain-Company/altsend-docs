@@ -1,4 +1,4 @@
-// Alt Send docs: a static site served by Cloudflare Workers static assets.
+// AltSend docs: a static site served by Cloudflare Workers static assets.
 // Status: proposed. Check every key against the current Wrangler docs before the first deploy.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",

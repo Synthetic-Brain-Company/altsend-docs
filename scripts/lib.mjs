@@ -17,7 +17,14 @@ export function readOpenApi() {
   return existsSync("contract/openapi.json") ? readJson("contract/openapi.json") : null;
 }
 
-export function finish(name, problems, summary) {
+// A page is a draft when its frontmatter says so.
+export function isDraft(text) {
+  const frontmatter = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  return /^status:\s*draft\s*$/m.test(frontmatter);
+}
+
+export function finish(name, problems, summary, warnings = []) {
+  for (const warning of warnings) console.warn(`${name}: warning (draft): ${warning}`);
   for (const problem of problems) console.error(`${name}: ${problem}`);
   if (problems.length > 0) process.exit(1);
   console.log(`${name}: ok (${summary})`);

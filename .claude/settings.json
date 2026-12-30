@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs\"",
-            "statusMessage": "Checking command against Alt Send docs rules"
+            "statusMessage": "Checking command against AltSend docs rules"
           }
         ]
       },
@@ -17,7 +17,7 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.mjs\"",
-            "statusMessage": "Checking edit against Alt Send docs rules"
+            "statusMessage": "Checking edit against AltSend docs rules"
           }
         ]
       }

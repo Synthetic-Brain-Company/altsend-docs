@@ -35,6 +35,15 @@ Like the app repo: a guard hook in `.claude/hooks/guard.mjs` blocks commits and 
 ## D-011 Temporary workers.dev address (29 Dec 2026, Mridu)
 The domain is not fixed, so the site gets a public `workers.dev` address for now. Anyone with the link can open it. Turn it off when `docs.<domain>` works.
 
+## D-012 Draft pages are public (29 Dec 2026, Mridu)
+Pages marked `status: draft` describe what is built but not live yet. They are shown on the public docs site, each with a Draft notice. The site is not locked.
+
+## D-013 Drafts only warn in two checks (29 Dec 2026, Mridu)
+While the app does not make the contract bundle, `check:api-refs` and `check:snippets` give a warning, not a failure, for draft pages and for code examples that only draft pages use. Live pages still fail. Once `contract/openapi.json` arrives, drafts are checked like any other page.
+
+## D-014 The name is AltSend (29 Dec 2026, Mridu)
+One word, with a capital A and a capital S. Code and addresses use `altsend`.
+
 ## Open
 - Workers Builds or GitHub Actions for deploys.
 - Preview links behind Cloudflare Access or open.

@@ -1,6 +1,132 @@
 ---
-title: "Errors"
-description: "Every error code and what to do."
+title: Errors
+description: The one error shape every route uses, what each HTTP status means, and what to do about the common error codes.
+status: draft
 ---
 
-This page will be made from the API contract.
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet. Once the app publishes its contract file, the full table of codes on this page will be generated from it.
+</Callout>
+
+Every error from the API has the same shape. Your code can read one field, `code`, and decide what to do.
+
+## The error shape
+
+```json
+{
+  "error": {
+    "code": "invalid_email",
+    "message": "The to address is not a valid email address. Fix it and try again.",
+    "field": "to"
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `code` | A short, stable code in `snake_case`. Codes are added over time but never renamed or removed, so it is safe to branch on them. |
+| `message` | What went wrong and what to do next, in plain words. Show it in your logs. Do not branch on it: the wording can change. |
+| `field` | The field, header or query value to blame, such as `to` or `Idempotency-Key`. Left out when no single field is to blame. |
+
+## Status codes
+
+| Status | Meaning | Retry? |
+|---|---|---|
+| `400` | Something in the request is wrong. `field` names it. | No. Fix the request. |
+| `401` | No key, or a key that does not work. | No. Check the key. |
+| `403` | The key may not do this, or is paused, or the sender is not allowed. | No. |
+| `404` | Not found in your account, or no such route. | No. |
+| `405` | The route exists but not with this method. The `Allow` header lists the methods that work. | No. |
+| `409` | It clashes with the state of something, such as a paused stream. | Not until the state changes. |
+| `413` | The body is too large. | No. Send less. |
+| `422` | The request is well formed but cannot be done, such as sending to a blocked address. | No. |
+| `429` | The key used its daily limit of changes. | After midnight UTC. |
+| `500` | A problem on AltSend's side. The answer says nothing about the cause. | Yes, with backoff. |
+| `503` | A service AltSend needs is not reachable. | Yes, see the code. |
+
+Some paths answer another method with `404 not_found` instead of `405`. Treat both the same: the method is wrong.
+
+## Not found means not found, or not yours
+
+If you ask for something that belongs to another account, you get `404`, exactly as for something that does not exist. AltSend never says `403` for another account's data, so no one can learn what exists outside their own account.
+
+## Retrying
+
+- **`503 queue_unavailable`** after `POST /v1/emails`: the email was saved but not queued. Send the same request again with the **same** `Idempotency-Key`.
+- **`503 domain_service_unavailable`**: Amazon SES could not be reached. Nothing changed. Try again later.
+- **`500 internal_error`** or **`server_misconfigured`**: retry a few times, waiting longer each time. If it keeps happening, report it with the time and the route you called.
+- **`429 key_limit_reached`**: the key made its most changes for this UTC day. Reads and sending email still work.
+
+Do not retry `4xx` errors without changing the request. They will fail the same way.
+
+## Common codes
+
+### Keys and access
+
+| Status | Code | Meaning |
+|---|---|---|
+| 401 | `invalid_key` | No key, a key in the wrong shape, an unknown key or a revoked key. All look the same. |
+| 403 | `missing_scope` | The key does not have the scope this route needs |
+| 403 | `key_paused` | The key was paused. Only a person can resume it. |
+| 429 | `key_limit_reached` | The key used its daily limit of changes |
+| 409 | `approval_required` | The action needs a person to approve it, and this key may not ask |
+
+### Requests and lists
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_request` | Not JSON, a wrong type, an unknown field, a field sent twice, or a bad header |
+| 413 | `request_too_large` | The body is over the size limit |
+| 400 | `invalid_limit` | `limit` is below 1 or above 100 |
+| 400 | `invalid_cursor` | The cursor is not one AltSend gave you |
+| 404 | `not_found` | No such route |
+| 405 | `method_not_allowed` | Wrong method. The `Allow` header lists the right ones. |
+
+### Sending email
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_email` | The `from` or `to` address is not valid |
+| 400 | `invalid_subject` | The subject is empty |
+| 400 | `invalid_body` | There is no `text` and no `html` |
+| 400 | `invalid_sender` | Both `from` and `senderId`, or neither |
+| 403 | `sender_domain_not_allowed` | The sender is on a free mailbox domain |
+| 403 | `sender_domain_not_verified` | The sending domain is not verified |
+| 404 | `sender_domain_not_found` | The sending domain is not in your account |
+| 404 | `sender_not_found` | The sender identity is not in your account |
+| 422 | `sender_not_on_domain` | The sender is not on its domain |
+| 422 | `recipient_suppressed` | The address is blocked |
+| 409 | `stream_paused` | The stream is paused |
+| 503 | `queue_unavailable` | Saved but not queued. Retry with the same Idempotency-Key. |
+
+### Domains and reading
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_domain` | Not a domain, or a free mailbox domain |
+| 409 | `domain_taken` | Another account uses this domain |
+| 503 | `domain_service_unavailable` | Amazon SES could not be reached |
+| 404 | `domain_not_found` | No such domain in your account |
+| 404 | `message_not_found` | No such email in your account |
+| 404 | `event_not_found` | No such event in your account |
+| 404 | `key_not_found` | No such key in your account |
+
+### Making keys
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_key_name` | The name is empty or longer than 100 characters |
+| 400 | `invalid_scopes` | No scope, an unknown scope, a scope the calling key lacks, or `keys:write` |
+| 400 | `invalid_approval_mode` | An unknown mode, or `pending_approval` asked for by a `blocked` key |
+| 400 | `invalid_key_limit` | A limit outside 1 to 1,000,000, above the calling key's own, or missing when the calling key has one |
+
+### Our side
+
+| Status | Code | Meaning |
+|---|---|---|
+| 500 | `internal_error` | Something failed on AltSend's side |
+| 500 | `server_misconfigured` | A setting on AltSend's side is missing or wrong |
+
+Codes for contacts, lists, broadcasts and approvals are covered on the pages for those features.

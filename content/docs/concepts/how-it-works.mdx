@@ -1,0 +1,74 @@
+---
+title: How AltSend works
+description: What happens to an email between your API call and the inbox, and the words AltSend uses for each part.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the app as it is built today. It is not live yet.
+</Callout>
+
+When you send an email, AltSend answers in a fraction of a second. The real sending happens a moment later, out of sight. This page explains the steps in between, so the statuses and errors you see make sense.
+
+## The path of one email
+
+1. **You call the API.** For one transactional email, that is `POST /v1/emails`.
+2. **AltSend checks the request.** It checks your key and its scopes, the fields, the sending domain, and whether the address is blocked. If something is wrong, you get an error at once and nothing is saved.
+3. **AltSend saves the email** and answers `202 Accepted` with the email's ID. The status is `queued`. AltSend does not wait for Amazon SES before it answers.
+4. **The email waits in a queue.** Transactional and marketing mail have separate queues, so a big newsletter never slows down a password reset.
+5. **A sender takes it from the queue** and hands it to Amazon SES. The status becomes `sent`.
+6. **SES reports back.** Amazon tells AltSend when the email was delivered, bounced, marked as spam, refused or delayed. Each report is saved as an event, and the email's status moves on: `delivered`, `bounced`, `complained` or `failed`.
+
+You can read the status and the events at any time. See [Track an email](/concepts/events).
+
+## Streams
+
+Every email belongs to one of two streams.
+
+- **Transactional:** one email to one person, set off by something they did, such as a sign-up or a purchase. You send these with `POST /v1/emails`.
+- **Marketing:** one email to many people, such as a newsletter. You send these as a broadcast, and a person approves each one.
+
+Each stream has its own queue and its own safety checks. If too many emails in a stream bounce or get marked as spam, AltSend pauses that stream on its own (auto-pause). A pause on the marketing stream never stops transactional mail.
+
+## Your account and your keys
+
+- Everything you make lives in one **account**: domains, senders, contacts, emails, keys.
+- An **API key** belongs to one account. The account always comes from the key, so a request can never name or reach another account.
+- If you ask for something that belongs to another account, the answer is `404`, the same as for something that does not exist. AltSend never confirms that another account's data exists.
+
+## IDs
+
+Every object has an ID that starts with a short prefix, so you can tell what it is at a glance.
+
+| Prefix | What it is |
+|---|---|
+| `msg_` | An email (a message to one address) |
+| `evt_` | An event that SES reported about an email |
+| `dom_` | A sending domain |
+| `snd_` | A sender identity: a from address and the name people see |
+| `key_` | An API key |
+| `ctc_` | A contact |
+| `bct_` | A broadcast |
+| `apr_` | An approval request |
+
+The rest of the ID is letters and digits. Treat an ID as a closed box: store it and send it back, but do not build or parse one.
+
+## What AltSend keeps
+
+- The email itself (subject, addresses, status, events) is kept, so you can read it back.
+- The body of the email (the text and HTML) is kept apart and is never given back by the API.
+- Reading data does not go into your account's activity log. Changes do, with who made them.
+
+## Words used in these docs
+
+| Word | Meaning |
+|---|---|
+| Account | Your workspace. Everything belongs to one account. |
+| Stream | The path for one kind of mail: transactional or marketing. |
+| Sending domain | A domain you send from. It must be verified first. |
+| Sender identity | A from address on one of your domains, plus the name people see. |
+| Suppression | A block on one address after a bounce, a complaint or an unsubscribe. |
+| Hold | A send that waits for a person to release it. Never used for transactional mail. |
+| Approval request | A request for a person to approve one action, such as a broadcast send. |

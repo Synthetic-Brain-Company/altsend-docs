@@ -29,7 +29,7 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
       "@type": "TechArticle",
       headline: page.data.title,
       description: page.data.description,
-      publisher: { "@type": "Organization", name: "Alt Send" },
+      publisher: { "@type": "Organization", name: "AltSend" },
       ...(siteUrl && { url: `${siteUrl}${page.url}` }),
     },
   ];
