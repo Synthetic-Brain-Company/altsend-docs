@@ -1,0 +1,78 @@
+---
+title: Lists
+description: Group contacts into named lists, so a broadcast goes only to the people on one list.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+A list is a name for a group of contacts, such as "Customers" or "Beta testers". When a broadcast has a list, it goes only to the people on that list. Without a list, it goes to every subscribed contact.
+
+<Callout title="A list is not consent">
+  Putting someone on a list never subscribes them. A broadcast to a list still reaches only the people on it who are `subscribed` and not blocked.
+</Callout>
+
+## Scopes
+
+| To | You need |
+|---|---|
+| Make, rename, delete lists, and add or remove contacts | `lists:write` |
+| Read lists | `lists:read` |
+| See the addresses on a list | `lists:read` and `contacts:read` |
+
+## 1. Make a list
+
+<include lang="bash">../../../snippets/create-list.curl.sh</include>
+
+```json
+{
+  "id": "lst_...",
+  "name": "Customers",
+  "memberCount": 0,
+  "createdAt": "2026-12-29T09:00:00.000Z",
+  "updatedAt": "2026-12-29T09:00:00.000Z",
+  "created": true
+}
+```
+
+- A name is 1 to 100 characters, on one line.
+- Names are unique in your account, and case does not matter: "Customers" and "customers" are the same list.
+- It is safe to repeat. If a list with the name exists, you get it back with `"created": false`.
+
+## 2. Put contacts on it
+
+Add contacts by ID, 1 to 1,000 per call. The contacts must exist already.
+
+<include lang="bash">../../../snippets/add-to-list.curl.sh</include>
+
+```json
+{ "added": 2, "existing": 1 }
+```
+
+- `added` counts contacts that are new on the list. `existing` counts those already on it. It is safe to repeat.
+- **All or nothing.** If one ID is not a contact of your account, nobody is added, and you get `404 contact_not_found` with the position of the first bad ID, such as `contactIds.1`.
+
+You can also put contacts on a list as you import them. See [Import contacts](/guides/import-contacts).
+
+## Read lists
+
+- `GET /v1/lists` lists your lists, newest first, with `memberCount`.
+- `GET /v1/lists/{id}` reads one.
+- `GET /v1/lists/{id}/contacts` lists the contacts on a list, with their addresses and status.
+- `GET /v1/contacts?listId=lst_...` gives the same people as contacts, with the usual contact filters.
+
+## Rename, remove and delete
+
+- **Rename:** `PATCH /v1/lists/{id}` with `{ "name": "Clients" }`. Another list with that name gets `409 list_name_taken`.
+- **Take one contact off:** `DELETE /v1/lists/{id}/contacts/{contactId}`. The contact stays in your account. No approval is needed, because nothing is lost.
+- **Delete the list:** `DELETE /v1/lists/{id}`. A person approves first. The first call answers `202 Accepted` with an approval request. After an owner or an admin approves, send the same call again. Only the list goes: the contacts, their consent and any blocks stay.
+
+A list that a broadcast uses cannot be deleted. You get `409 list_in_use`. Change or discard the broadcast first.
+
+<Callout type="error" title="Not available yet">
+  A person approves requests in the dashboard, which is not built yet. Until then, a list cannot be deleted.
+</Callout>

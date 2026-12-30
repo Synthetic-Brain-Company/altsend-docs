@@ -1,6 +1,79 @@
 ---
-title: "Auto-pause"
-description: "When sending is paused to protect a domain."
+title: Auto-pause
+description: AltSend pauses a stream by itself when too many emails bounce or get marked as spam, to protect your sending reputation.
+status: draft
 ---
 
-This page is not written yet.
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet. The limits below are the defaults set today.
+</Callout>
+
+If too many of your emails bounce or are marked as spam, mailbox providers start sending all your email to spam, and Amazon SES can stop your sending. Auto-pause stops this early. When a stream's numbers go bad, AltSend pauses that stream until a person looks into it.
+
+Auto-pause is on for every account. You cannot turn it off.
+
+## When a stream pauses
+
+| Reason | What is measured | Pauses at | Needs at least |
+|---|---|---|---|
+| `complaint_rate` | Spam complaints, as a share of the emails sent in the last 30 days | 0.08% (8 in 10,000) | 1,000 emails in the 30 days |
+| `bounce_rate` | Hard bounces in the latest 500 transactional emails | 4% | 200 emails |
+| `ses_block` | Amazon SES says the account cannot send | At once | Nothing |
+
+- Each stream is judged on its own numbers, and only that stream pauses. A paused marketing stream never stops transactional email.
+- Complaints are judged for both streams. Bounces are judged for transactional email today.
+- The "needs at least" column keeps one bounce out of three emails from pausing a new account.
+
+<Callout title="Not built yet">
+  Bounces in marketing email will be judged per broadcast. That check is not built yet.
+</Callout>
+
+## What happens during a pause
+
+- **Transactional paused:** `POST /v1/emails` answers `409 stream_paused` and saves nothing. Emails that were already queued are held, not lost.
+- **Marketing paused:** a broadcast cannot start, and gets `409 stream_paused`. Emails of a broadcast that was sending are held, and the broadcast stays `sending`.
+- **An SES block:** the email that met the block is not failed. It is held with the others.
+
+Held emails go out once a person lifts the pause.
+
+## See the pause
+
+`GET /v1/streams` shows whether each stream is running or paused, and why. See [Streams](/concepts/streams).
+
+`GET /v1/streams/pauses` is the history: every pause, when it began, why, and when a person lifted it. It needs `emails:read`.
+
+<include lang="bash">../../../snippets/list-pauses.curl.sh</include>
+
+```json
+{
+  "data": [
+    {
+      "id": "pau_...",
+      "stream": "marketing",
+      "reason": "complaint_rate",
+      "pausedAt": "2026-12-22T09:00:00.000Z",
+      "liftedAt": null
+    }
+  ],
+  "nextCursor": null
+}
+```
+
+Filter with `stream`, `reason`, `status` (`active` or `lifted`), `since` and `until` (when it began), and `liftedSince` and `liftedUntil` (when it was lifted). Read one pause with `GET /v1/streams/pauses/{id}`.
+
+## Lift a pause
+
+**Only a person can lift a pause**, in the dashboard. No API key can, whatever its scopes, and an agent cannot either. Before lifting it, find out what went wrong: a bought list, an old list nobody has emailed in years, or a broken sign-up form are the usual causes.
+
+<Callout type="error" title="Not available yet">
+  The dashboard is not built yet, so a pause cannot be lifted yet. The email and the banner that tell you about a pause are not built yet either.
+</Callout>
+
+## Keep your numbers healthy
+
+- Only email people who asked for it. Never import a bought list.
+- Remove addresses that never open or click, before they turn into complaints.
+- Ask people to confirm their address when they sign up, so typos never reach your list.
+- Watch your rates with [Stats and usage](/concepts/stats-and-usage).

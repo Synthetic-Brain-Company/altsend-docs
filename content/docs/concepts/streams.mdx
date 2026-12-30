@@ -1,6 +1,58 @@
 ---
-title: "Streams"
-description: "Transactional and marketing mail."
+title: Streams
+description: AltSend keeps transactional and marketing email apart, with separate queues and separate safety checks, so one never slows or stops the other.
+status: draft
 ---
 
-This page is not written yet.
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Every email in AltSend belongs to one of two streams: **transactional** or **marketing**. The two are kept apart from start to finish, so a newsletter never delays a password reset, and a problem with one never stops the other.
+
+## The two streams
+
+| | Transactional | Marketing |
+|---|---|---|
+| What it is | One email to one person, set off by something they did | One email to many people |
+| Examples | Receipts, password resets, sign-in links | Newsletters, product news, offers |
+| How you send it | `POST /v1/emails` | A broadcast, approved by a person |
+| Who can get it | Any address that is not blocked | Only contacts who agreed to marketing email |
+| An unsubscribe | Does not stop it | Stops it |
+
+## What "kept apart" means
+
+- **Separate queues.** Each stream has its own queue and its own share of the sending capacity. A broadcast to 50,000 people does not push a receipt to the back of a line.
+- **Separate pauses.** Each stream is judged on its own bounces and complaints, and pauses on its own. A paused marketing stream never stops transactional email. See [Auto-pause](/concepts/auto-pause).
+- **Separate rules.** Marketing checks (consent, unsubscribes, the marketing pause) live only in the marketing path. The transactional path does not read them.
+
+<Callout title="Transactional mail is never held">
+  Plan limits, usage limits and the marketing safeguards never delay or block a transactional email. Only a block on the address itself (a bounce, a complaint or a block you added) or a pause of the transactional stream stops one.
+</Callout>
+
+## See where each stream stands
+
+`GET /v1/streams` says whether each stream is running or paused, and why. It needs the `emails:read` scope.
+
+<include lang="bash">../../../snippets/get-streams.curl.sh</include>
+
+```json
+{
+  "data": [
+    { "stream": "transactional", "status": "running", "pause": null },
+    {
+      "stream": "marketing",
+      "status": "paused",
+      "pause": { "id": "pau_...", "reason": "bounce_rate", "pausedAt": "2026-12-22T09:00:00.000Z" }
+    }
+  ]
+}
+```
+
+Both streams are always in the answer, transactional first. Use it to answer "why did my newsletter not go out?"
+
+## Filter by stream
+
+Most read routes take `stream=transactional` or `stream=marketing`: the email list, the event search, stats and the pause history. See [Track an email](/concepts/events) and [Stats and usage](/concepts/stats-and-usage).

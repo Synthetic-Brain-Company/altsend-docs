@@ -1,0 +1,93 @@
+---
+title: Stats and usage
+description: Count your emails and what happened to them, and see how many active contacts you emailed this month.
+status: draft
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="warn" title="Draft">
+  This page describes the API as it is built today. It is not live yet.
+</Callout>
+
+Two routes answer "how is my email doing?":
+
+- `GET /v1/stats` counts your emails and their events in a time you choose.
+- `GET /v1/usage` counts the **active contacts** you emailed in a month. This is what AltSend's price is based on.
+
+## Stats
+
+`GET /v1/stats` needs `emails:read`. Both `since` and `until` are required, so an answer never depends on the day you ask.
+
+<include lang="bash">../../../snippets/get-stats.curl.sh</include>
+
+```json
+{
+  "since": "2026-12-10T00:00:00.000Z",
+  "until": "2026-12-20T00:00:00.000Z",
+  "emails": {
+    "total": 7,
+    "byStatus": { "queued": 1, "sent": 1, "delivered": 2, "bounced": 1, "complained": 1, "failed": 1 }
+  },
+  "events": {
+    "total": 7,
+    "byType": { "delivered": 2, "hard_bounce": 1, "soft_bounce": 1, "complaint": 1, "reject": 1, "delivery_delay": 1 }
+  }
+}
+```
+
+- `emails` counts the emails AltSend accepted in the time. `byStatus` says where each one stands **now**.
+- `events` counts what happened in the time, by when it happened.
+- The two counts are separate on purpose: an email sent near the end of the time can bounce after it.
+- Every status and every event type is always there, with `0` when there is none.
+
+### Narrow it down
+
+| Field | Counts only |
+|---|---|
+| `stream` | `transactional` or `marketing` email |
+| `domainId` | Email sent from one domain, by its ID such as `dom_...` |
+| `contactId` | Email sent to one contact, by its ID such as `ctc_...` |
+| `broadcastId` | Email of one broadcast, by its ID such as `bct_...` |
+
+You can use them together. An ID from another account gives zeros, not an error.
+
+The time can be up to 92 days long. A longer time, or a `since` that is not before `until`, gets `400 invalid_window`. Times are in UTC, like `2026-12-10T00:00:00Z`.
+
+<Callout title="Work out your rates">
+  Your bounce rate is `hard_bounce` divided by the emails sent. Your complaint rate is `complaint` divided by the emails sent. Use `stream` to see each stream on its own, the way [Auto-pause](/concepts/auto-pause) judges it.
+</Callout>
+
+## Usage and active contacts
+
+AltSend charges for the different addresses you email in a month, not for each email. These are your **active contacts**. Stored contacts that you do not email are free.
+
+`GET /v1/usage` needs `usage:read`.
+
+<include lang="bash">../../../snippets/get-usage.curl.sh</include>
+
+```json
+{
+  "month": "2026-12",
+  "since": "2026-12-01T00:00:00.000Z",
+  "until": "2027-01-01T00:00:00.000Z",
+  "activeContacts": { "total": 3, "byStream": { "transactional": 2, "marketing": 2 } },
+  "emails": { "total": 5, "byStream": { "transactional": 3, "marketing": 2 } },
+  "limit": 1000,
+  "remaining": 997,
+  "overLimit": false
+}
+```
+
+- `month` is a calendar month in UTC, like `2026-12`. Leave it out for this month. A bad month gets `400 invalid_month`.
+- An email counts in the month when Amazon SES took it. A queued email, and one that failed before it left, do not count.
+- Someone who got both kinds of email counts once in `total`, and once in each stream.
+- `limit` is your limit of active contacts, or `null`. `remaining` can go below 0.
+
+<Callout title="A limit never stops your email">
+  Going over the limit never holds, delays or blocks an email, and transactional email is never affected. It is a number to show you.
+</Callout>
+
+<Callout type="error" title="Not available yet">
+  Plans and billing are not built yet. Today the limit is one setting for every account. When plans arrive, it will be the limit of your plan.
+</Callout>

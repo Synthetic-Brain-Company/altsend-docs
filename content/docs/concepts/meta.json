@@ -1,1 +1,15 @@
-{ "title": "Concepts", "pages": ["how-it-works", "events", "pagination"] }
+{
+  "title": "Concepts",
+  "pages": [
+    "how-it-works",
+    "events",
+    "pagination",
+    "streams",
+    "contacts-and-active-contacts",
+    "suppressions",
+    "auto-pause",
+    "stats-and-usage",
+    "approvals",
+    "activity-log"
+  ]
+}
