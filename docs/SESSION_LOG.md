@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 03: Add batches 2 and 3 (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-30
+**Scope:** Check the batch 2 and batch 3 zips and add them.
+**Done:** 13 draft pages and 17 code examples added. `verify-a-domain`, `api-keys` and `errors` updated. The `approval-modes` and `kill-switch` stubs removed. Batch notes saved as `docs/BATCH-2.md` and `docs/BATCH-3.md`. One sentence fixed in `concepts/streams`: an unverified sending domain can also stop a transactional email (app `CLAUDE.md`, rule 3).
+**Contract:** none yet.
+**Decisions:** none new.
+**Checked:** `pnpm check` passed: check:api-refs 86 draft warnings, check:snippets 30 draft warnings, check:links 1180 links in 41 pages, 3 lint warnings that were there before. Against app `main` at `38ee5ad`: routes, scopes, error codes, length and count limits, auto-pause rates and sample sizes, and the idempotency header on broadcast drafts were found in the code or its decisions. The timed job that queues broadcast emails again, which `docs/BATCH-3.md` could not find, is in `apps/pipeline`. The other statements in the pages were not checked one by one.
+**Not done:** No one can approve, lift a pause or resume a key until the dashboard exists. Contract bundle in the app repo. Code examples are not validated.
+**Status:** Complete
+
+---
+
 ## Session 02: Add the first batch of docs (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-29
