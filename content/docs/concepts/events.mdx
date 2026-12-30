@@ -65,12 +65,13 @@ When the status is `failed`, `failureCode` gives a short reason. Some of the cod
 |---|---|
 | `recipient_suppressed` | The address was blocked before the email went out |
 | `sender_domain_not_verified` | The sending domain stopped being verified, or was removed |
-| `stream_paused` | The stream was paused before the email went out |
 | `recipient_not_subscribed` | A broadcast email to a person who is not subscribed |
 | `broadcast_cancelled` | The broadcast was stopped before the email went out |
 | `outcome_unknown` | A send was started and never finished, so AltSend cannot tell if it went out |
 
 This list is not complete yet.
+
+A paused stream does not make a waiting email fail. The email is held, and it goes out after a person lifts the pause. See [Auto-pause](/concepts/auto-pause).
 
 ## Find emails that did not arrive
 

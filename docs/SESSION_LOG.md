@@ -12,7 +12,8 @@ One entry per working session, newest at the top. At the start of a session, rea
 **Contract:** none yet in this repo.
 **Decisions:** none.
 **Checked:** `pnpm check` passed, check:links 776 links in 25 pages. The pages were checked against each other only, not against the app.
-**Not done:** `concepts/events` lists `stream_paused` as a failure reason, and `concepts/auto-pause` says queued emails are held, not lost. Someone needs to confirm which emails fail for this reason. The API reference is still empty. `NEXT_PUBLIC_SITE_URL` is not set, so the sitemap is empty.
+**Follow-up:** Mridu confirmed that emails already waiting when a stream is paused are kept. So `stream_paused` came off the list of failure reasons in `concepts/events`, which now says the same as `concepts/auto-pause`. This is from Mridu, not yet checked against the contract.
+**Not done:** The API reference is still empty. `NEXT_PUBLIC_SITE_URL` is not set, so the sitemap is empty.
 **Status:** Complete
 
 ---
