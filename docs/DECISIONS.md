@@ -57,7 +57,7 @@ The docs follow `docs/STRUCTURE.md`: sections named after tasks, and one short p
 A planned page with no facts yet is shown and marked "Coming soon". It says what it will cover and claims nothing. This replaces D-016. One exception: "Test safely before going live" stays off the site until an engineer confirms which test addresses work.
 
 ## D-019 Icons come from Phosphor (31 Dec 2026, Mridu)
-The docs use one icon library, Phosphor, and not Lucide. Icons sit on the section headings in the side menu, the home page cards and a few notes about agents and approval, not on every page. All of them are listed in `components/icons.tsx`. The small buttons that come with Fumadocs (search, copy, theme) and the warning marks on most notes still use Fumadocs' own icons.
+The docs use one icon library, Phosphor, and not Lucide. Icons sit on the section headings in the side menu, the home page cards and a few notes about agents and approval, not on every page. All of them are listed in `components/icons.tsx`. Fumadocs carries its own copy of some Lucide icons for its buttons, arrows and note marks. `scripts/phosphor-loader.cjs` swaps each one for a Phosphor icon during the build (set up in `next.config.mjs`). After a Fumadocs upgrade, a new icon stops the build until it is added there; look at the built pages too, in case Fumadocs moves those files.
 
 ## Open
 - Workers Builds or GitHub Actions for deploys.
