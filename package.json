@@ -20,6 +20,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm check:contract && pnpm check:api-refs && pnpm check:snippets && pnpm check:names && pnpm build && pnpm check:links"
   },
   "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
     "cn": "0.5.2",
     "fumadocs-core": "17.0.7",
     "fumadocs-mdx": "16.1.7",
