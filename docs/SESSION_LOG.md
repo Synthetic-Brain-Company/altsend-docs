@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 09: No more Lucide icons (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-31
+**Scope:** Change the icons Fumadocs draws itself (buttons, arrows, note marks) to Phosphor.
+**Done:** `scripts/phosphor-loader.cjs` swaps them during the build; 41 names mapped. Set up in `next.config.mjs`.
+**Contract:** none yet in this repo.
+**Decisions:** D-019 updated.
+**Checked:** `pnpm check` passed. No "lucide" in any built page or script. Looked in a browser: quickstart, search box, phone width in dark mode. No page errors.
+**Not done:** The GitHub logo and the reading progress ring are Fumadocs' own drawings, not Lucide, and stay.
+**Status:** Complete
+
+---
+
 ## Session 08: Icons from Phosphor (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-31
