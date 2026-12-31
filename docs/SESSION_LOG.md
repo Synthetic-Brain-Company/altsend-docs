@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 08: Icons from Phosphor (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-31
+**Scope:** Add icons to the important parts of the docs. No Lucide.
+**Done:** `@phosphor-icons/react` 2.1.10. Icons on the 12 menu headings, the 4 home page cards, two notes about agents and one about approval.
+**Contract:** none yet in this repo.
+**Decisions:** D-019.
+**Checked:** `pnpm check` passed. Built pages looked at in a browser, light and dark: icons show, no page errors.
+**Not done:** Fumadocs' own buttons and note marks still use its Lucide icons.
+**Status:** Complete
+
+---
+
 ## Session 07: A check for supplier names (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-30

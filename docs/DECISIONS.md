@@ -56,6 +56,9 @@ The docs follow `docs/STRUCTURE.md`: sections named after tasks, and one short p
 ## D-018 Show "coming soon" pages (30 Dec 2026, Mridu)
 A planned page with no facts yet is shown and marked "Coming soon". It says what it will cover and claims nothing. This replaces D-016. One exception: "Test safely before going live" stays off the site until an engineer confirms which test addresses work.
 
+## D-019 Icons come from Phosphor (31 Dec 2026, Mridu)
+The docs use one icon library, Phosphor, and not Lucide. Icons sit on the section headings in the side menu, the home page cards and a few notes about agents and approval, not on every page. All of them are listed in `components/icons.tsx`. The small buttons that come with Fumadocs (search, copy, theme) and the warning marks on most notes still use Fumadocs' own icons.
+
 ## Open
 - Workers Builds or GitHub Actions for deploys.
 - Preview links behind Cloudflare Access or open.

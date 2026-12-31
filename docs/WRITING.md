@@ -38,6 +38,12 @@ Every page has frontmatter with `title` and `description` (the description is us
 - `error`: something that breaks or is refused.
 - Agent callout (violet): anything an agent does, suggests or waits on. Always says a person approves.
 
+## Icons
+
+Icons come from Phosphor only, through `components/icons.tsx`. Use them for menu headings, home page cards and notes about agents or approval. Do not put one on every page.
+
+In a page: `icon={<Icon name="Robot" />}`. In a menu (`meta.json`): `---[Robot]AI agents---`.
+
 ## Code examples
 
 - Live in `snippets/`. Import them into the page. Never paste a request body inline.

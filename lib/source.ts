@@ -2,6 +2,8 @@ import { llms, loader } from "fumadocs-core/source";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { applyMdxPreset } from "fumadocs-mdx/config";
 import { defineDocs } from "fumadocs-mdx/macro";
+import { createElement } from "react";
+import { Icon } from "@/components/icons";
 import { docsRoute } from "./shared";
 
 const docs = defineDocs({
@@ -24,6 +26,8 @@ const docs = defineDocs({
 export const source = loader(docs.toFumadocsSource(), {
   baseUrl: docsRoute,
   plugins: [],
+  // Turns "---[Name]Label---" in meta.json into a menu icon.
+  icon: (name) => (name ? createElement(Icon, { name }) : undefined),
 });
 
 export const docsLlms = llms(source, {
