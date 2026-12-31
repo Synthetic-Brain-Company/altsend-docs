@@ -16,7 +16,8 @@
     "check:api-refs": "node scripts/check-api-refs.mjs",
     "check:snippets": "node scripts/check-snippets.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm check:contract && pnpm check:api-refs && pnpm check:snippets && pnpm build && pnpm check:links"
+    "check:names": "node scripts/check-names.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm check:contract && pnpm check:api-refs && pnpm check:snippets && pnpm check:names && pnpm build && pnpm check:links"
   },
   "dependencies": {
     "cn": "0.5.2",

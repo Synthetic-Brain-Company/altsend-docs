@@ -69,6 +69,7 @@ pnpm lint               # Biome, same settings as the app repo
 pnpm check:contract     # contract/ matches its recorded source and hash
 pnpm check:api-refs     # every /v1 path, error code and scope named in a page exists in contract/
 pnpm check:snippets     # every request example is valid against contract/openapi.json
+pnpm check:names        # no page or example names a company or tool that AltSend runs on
 pnpm check:links        # no broken internal links (run on the built site)
 pnpm check              # all of the above
 ```

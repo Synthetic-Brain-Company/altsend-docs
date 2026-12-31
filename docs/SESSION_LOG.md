@@ -4,6 +4,19 @@ One entry per working session, newest at the top. At the start of a session, rea
 
 ---
 
+## Session 07: A check for supplier names (branch `claude/exciting-goldberg-jxzlo9`)
+
+**Date:** 2026-12-30
+**Scope:** Add a check that fails when a page names what AltSend runs on.
+**Done:** `scripts/check-names.mjs` (`pnpm check:names`), part of `pnpm check` and of CI. It reads pages, menus, code examples and `contract/openapi.json` once that file exists. To let a page name the reader's own tool (for example a DNS host guide), add it to `allowed` in the script.
+**Contract:** none yet in this repo.
+**Decisions:** When the API facts file arrives, this check will fail until the app takes supplier names out of it.
+**Checked:** `pnpm check` passed. check:names: 128 files. A test page with banned words failed as expected, and was removed.
+**Not done:** Cloudflare's build runs only `pnpm build`, so the check stops a bad change in CI, not in the live build.
+**Status:** Complete
+
+---
+
 ## Session 06: New structure in 12 sections (branch `claude/exciting-goldberg-jxzlo9`)
 
 **Date:** 2026-12-30
